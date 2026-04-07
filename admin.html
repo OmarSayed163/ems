@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>لوحة التحكم | قسم الكهرباء</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- Login Overlay -->
+    <div class="login-overlay" id="login-overlay">
+        <div class="login-box">
+            <i class="fa-solid fa-lock" style="font-size:2.5rem; color:var(--primary); margin-bottom:15px;"></i>
+            <h2>لوحة التحكم</h2>
+            <p style="color:var(--text-muted); margin-bottom:20px;">أدخل بيانات الدخول</p>
+            <input type="text" id="login-username" placeholder="اسم المستخدم" style="margin-bottom:10px;">
+            <div style="position:relative;">
+                <input type="password" id="login-password" placeholder="كلمة المرور" onkeydown="if(event.key==='Enter') attemptLogin()" style="padding-left:45px;">
+                <button type="button" onclick="togglePassword()" style="position:absolute;left:10px;top:50%;transform:translateY(-50%);background:none;border:none;cursor:pointer;font-size:1.2rem;color:#999;" title="إظهار/إخفاء كلمة المرور"><i id="pw-eye" class="fa-solid fa-eye"></i></button>
+            </div>
+            <button class="btn btn-primary" onclick="attemptLogin()" style="width:100%;">دخول</button>
+            <p id="login-error" style="color:var(--danger); margin-top:10px; display:none;">بيانات الدخول غير صحيحة</p>
+        </div>
+    </div>
+
+    <!-- Admin Header -->
+    <header class="admin-header">
+        <div class="container">
+            <h1><i class="fa-solid fa-gear"></i> لوحة التحكم — قسم الكهرباء</h1>
+            <div style="display:flex; gap:10px;">
+                <a href="index.html" class="btn btn-outline" style="color:white; border-color:rgba(255,255,255,0.3);"><i class="fa-solid fa-home"></i> الموقع</a>
+                <button class="btn btn-danger btn-sm" onclick="logout()"><i class="fa-solid fa-right-from-bracket"></i> خروج</button>
+            </div>
+        </div>
+    </header>
+
+    <div class="admin-page">
+        <div class="container">
+
+            <!-- Staff Section -->
+            <div class="admin-section">
+                <h2><i class="fa-solid fa-users"></i> بيانات الطاقم</h2>
+                <div class="form-group">
+                    <label>اسم المدرسة</label>
+                    <input type="text" id="staff-school" placeholder="مدرسة الإمام محمد متولي الشعراوي...">
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>اسم المدير الأكاديمي</label>
+                        <input type="text" id="staff-principal" placeholder="الدكتور وائل حريز">
+                    </div>
+                    <div class="form-group">
+                        <label>المسمى الوظيفي للمدير</label>
+                        <input type="text" id="staff-principal-title" placeholder="المدير الأكاديمي">
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>اسم رئيس القسم</label>
+                        <input type="text" id="staff-depthead" placeholder="الأستاذ رجب عبدالحواد">
+                    </div>
+                    <div class="form-group">
+                        <label>المسمى الوظيفي لرئيس القسم</label>
+                        <input type="text" id="staff-depthead-title" placeholder="رئيس قسم الكهرباء">
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label>اسم المطوّر (بالإنجليزية)</label>
+                    <input type="text" id="staff-dev" placeholder="Amer Sayed Abdelkader">
+                </div>
+                <div class="admin-actions">
+                    <button class="btn btn-primary btn-sm" onclick="saveStaff()"><i class="fa-solid fa-save"></i> حفظ البيانات</button>
+                </div>
+            </div>
+
+            <!-- Curriculum Section -->
+            <div class="admin-section">
+                <h2><i class="fa-solid fa-book"></i> إدارة المنهج</h2>
+                <div id="curriculum-editor"></div>
+                <div class="admin-actions" style="margin-top:20px;">
+                    <button class="btn btn-primary btn-sm" onclick="addUnit()"><i class="fa-solid fa-plus"></i> إضافة باب جديد</button>
+                    <button class="btn btn-secondary btn-sm" onclick="saveCurriculum()"><i class="fa-solid fa-save"></i> حفظ المنهج</button>
+                </div>
+            </div>
+
+            <!-- Data Management -->
+            <div class="admin-section">
+                <h2><i class="fa-solid fa-database"></i> إدارة البيانات</h2>
+                <div class="admin-actions">
+                    <button class="btn btn-primary btn-sm" onclick="exportData()"><i class="fa-solid fa-download"></i> تصدير البيانات (JSON)</button>
+                    <label class="btn btn-outline btn-sm" style="cursor:pointer;"><i class="fa-solid fa-upload"></i> استيراد بيانات
+                        <input type="file" accept=".json" onchange="importData(event)" style="display:none;">
+                    </label>
+                    <button class="btn btn-danger btn-sm" onclick="resetData()"><i class="fa-solid fa-trash"></i> إعادة ضبط المصنع</button>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <script src="data.js"></script>
+    <script src="admin.js"></script>
+</body>
+</html>

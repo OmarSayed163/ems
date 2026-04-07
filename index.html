@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>قسم الكهرباء | مدرسة الإمام محمد متولي الشعراوي للتكنولوجيا التطبيقية</title>
+    <meta name="description" content="المنصة التعليمية الرقمية لقسم أنظمة الكهرباء المتكاملة - مدرسة الإمام محمد متولي الشعراوي للتكنولوجيا التطبيقية. مناهج تفصيلية ورسومات توضيحية وأدوات تفاعلية.">
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- ========== Navbar ========== -->
+    <header class="navbar">
+        <div class="container">
+            <a href="#" class="logo">
+                <i class="fa-solid fa-bolt-lightning"></i>
+                <div class="logo-text">
+                    <span class="logo-main">قسم الكهرباء</span>
+                    <span class="logo-sub" id="school-name">مدرسة الإمام محمد متولي الشعراوي للتكنولوجيا التطبيقية</span>
+                </div>
+            </a>
+            <nav>
+                <ul class="nav-links">
+                    <li><a href="#dedication">إهداء</a></li>
+                    <li><a href="#curriculum">المنهج</a></li>
+                    <li><a href="#about">عن المدرسة</a></li>
+                </ul>
+            </nav>
+            <button class="mobile-menu-btn" onclick="document.querySelector('.nav-links').classList.toggle('show')">
+                <i class="fa-solid fa-bars"></i>
+            </button>
+        </div>
+    </header>
+
+    <!-- ========== Hero ========== -->
+    <section class="hero">
+        <div class="hero-bg-pattern"></div>
+        <div class="container hero-content">
+            <div class="hero-text">
+                <div class="hero-badge"><i class="fa-solid fa-graduation-cap"></i> أنظمة الكهرباء المتكاملة</div>
+                <h1>مرحباً بكم في <span>قسم الكهرباء</span></h1>
+                <p class="hero-school" id="hero-school-name">مدرسة الإمام محمد متولي الشعراوي للتكنولوجيا التطبيقية</p>
+                <p>المنصة التعليمية الرقمية الشاملة لطلاب الصف الأول الثانوي. مناهج تفصيلية، رسومات توضيحية، وشروحات تفاعلية لكل ما يخص التأسيسات الكهربائية.</p>
+                <div class="hero-actions">
+                    <a href="#curriculum" class="btn btn-primary"><i class="fa-solid fa-book-open"></i> استعرض المنهج</a>
+                    <a href="#dedication" class="btn btn-outline"><i class="fa-solid fa-heart"></i> الإهداء</a>
+                </div>
+            </div>
+            <div class="hero-image">
+                <div class="glow-circle"></div>
+                <div class="hero-visual">
+                    <svg viewBox="0 0 300 300" class="hero-svg">
+                        <!-- Animated circuit board -->
+                        <circle cx="150" cy="150" r="120" fill="none" stroke="rgba(255,183,3,0.2)" stroke-width="2" stroke-dasharray="8,6"/>
+                        <circle cx="150" cy="150" r="90" fill="none" stroke="rgba(255,183,3,0.15)" stroke-width="1.5" stroke-dasharray="5,5">
+                            <animateTransform attributeName="transform" type="rotate" from="0 150 150" to="360 150 150" dur="30s" repeatCount="indefinite"/>
+                        </circle>
+                        <!-- Lightning bolt -->
+                        <path d="M165,60 L135,140 L160,140 L130,240 L175,150 L150,150 Z" fill="url(#boltGrad)" opacity="0.9">
+                            <animate attributeName="opacity" values="0.9;0.5;0.9" dur="2s" repeatCount="indefinite"/>
+                        </path>
+                        <defs>
+                            <linearGradient id="boltGrad" x1="0" y1="0" x2="0" y2="1">
+                                <stop offset="0%" stop-color="#ffb703"/>
+                                <stop offset="100%" stop-color="#fb8500"/>
+                            </linearGradient>
+                        </defs>
+                        <!-- Orbiting dots -->
+                        <circle r="6" fill="#0077b6">
+                            <animateMotion path="M150,30 A120,120 0 1,1 149.9,30" dur="8s" repeatCount="indefinite"/>
+                        </circle>
+                        <circle r="4" fill="#ffb703">
+                            <animateMotion path="M150,60 A90,90 0 1,0 149.9,60" dur="6s" repeatCount="indefinite"/>
+                        </circle>
+                    </svg>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========== Dedication Section ========== -->
+    <section id="dedication" class="section dedication-section">
+        <div class="container">
+            <div class="section-header">
+                <h2><i class="fa-solid fa-heart"></i> إهداء وتقدير</h2>
+                <p>كلمة شكر وعرفان لمن كان لهم الفضل في إنجاح هذا العمل</p>
+            </div>
+            <div class="dedication-grid">
+                <div class="dedication-card principal-card">
+                    <div class="dedication-icon">
+                        <i class="fa-solid fa-building-columns"></i>
+                    </div>
+                    <h3 id="principal-name">الدكتور وائل حريز</h3>
+                    <span class="dedication-role" id="principal-title">المدير الأكاديمي</span>
+                    <p>تقديراً لجهودكم المتواصلة في الارتقاء بالمنظومة التعليمية وتطوير الكوادر الفنية المتميزة، ودعمكم الدائم لقسم الكهرباء.</p>
+                    <div class="dedication-stars">
+                        <i class="fa-solid fa-star"></i>
+                        <i class="fa-solid fa-star"></i>
+                        <i class="fa-solid fa-star"></i>
+                    </div>
+                </div>
+                <div class="dedication-card head-card">
+                    <div class="dedication-icon">
+                        <i class="fa-solid fa-bolt"></i>
+                    </div>
+                    <h3 id="dept-head-name">الأستاذ رجب عبدالجواد</h3>
+                    <span class="dedication-role" id="dept-head-title">رئيس قسم الكهرباء</span>
+                    <p>عرفاناً بعطائكم وإخلاصكم في تعليم أجيال من الفنيين المحترفين، ولإشرافكم المباشر على تطبيق المعايير المهنية في التأسيسات الكهربائية.</p>
+                    <div class="dedication-stars">
+                        <i class="fa-solid fa-star"></i>
+                        <i class="fa-solid fa-star"></i>
+                        <i class="fa-solid fa-star"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========== Curriculum ========== -->
+    <section id="curriculum" class="section bg-light">
+        <div class="container">
+            <div class="section-header">
+                <h2><i class="fa-solid fa-book"></i> المنهج الدراسي التفصيلي</h2>
+                <p>تخصص أنظمة الكهرباء المتكاملة — الصف الأول الثانوي (الأبواب والفصول)</p>
+            </div>
+            <div id="curriculum-container" class="curriculum-container">
+                <!-- Rendered dynamically by app.js -->
+            </div>
+        </div>
+    </section>
+
+    <!-- ========== Quick Reference Cards (kept from original) ========== -->
+    <section id="quick-ref" class="section">
+        <div class="container">
+            <div class="section-header">
+                <h2><i class="fa-solid fa-clipboard-list"></i> مرجع سريع</h2>
+                <p>أهم المعلومات والمفاهيم الكهربائية في ملخصات بصرية سريعة</p>
+            </div>
+            <div class="grid grid-3 cards">
+                <div class="card">
+                    <div class="card-icon"><i class="fa-solid fa-diagram-project"></i></div>
+                    <h3>التوصيل على التوالي</h3>
+                    <p>مسار واحد — التيار ثابت — الجهد يتجزأ</p>
+                    <div class="formula-box compact">Rt = R1 + R2 + R3</div>
+                </div>
+                <div class="card">
+                    <div class="card-icon"><i class="fa-solid fa-bars"></i></div>
+                    <h3>التوصيل على التوازي</h3>
+                    <p>مسارات متعددة — الجهد ثابت — التيار يتجزأ</p>
+                    <div class="formula-box compact">1/Rt = 1/R1 + 1/R2</div>
+                </div>
+                <div class="card">
+                    <div class="card-icon"><i class="fa-solid fa-calculator"></i></div>
+                    <h3>قانون أوم</h3>
+                    <p>العلاقة بين الجهد والتيار والمقاومة</p>
+                    <div class="formula-box compact">V = I × R</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========== About Section ========== -->
+    <section id="about" class="section bg-light">
+        <div class="container">
+            <div class="section-header">
+                <h2><i class="fa-solid fa-school"></i> عن المدرسة</h2>
+                <p>مدرسة تكنولوجيا تطبيقية رائدة بالشراكة مع مجموعة طلعت مصطفى</p>
+            </div>
+            <div class="about-content">
+                <div class="about-info">
+                    <h3>مدرسة الإمام محمد متولي الشعراوي للتكنولوجيا التطبيقية</h3>
+                    <p>تقع في مدينة القاهرة الجديدة (التجمع الثالث) بجوار قسم القطامية. تأسست عام 2020/2021 بالشراكة بين وزارة التربية والتعليم والتعليم الفني، ومجموعة شركات طلعت مصطفى، وأكاديمية ناس.</p>
+                    <div class="about-features">
+                        <div class="about-feature"><i class="fa-solid fa-award"></i> شهادة مصرية مطابقة للمعايير الدولية</div>
+                        <div class="about-feature"><i class="fa-solid fa-briefcase"></i> تدريب عملي في شركات الشريك الصناعي</div>
+                        <div class="about-feature"><i class="fa-solid fa-user-tie"></i> فرص تعيين بعد التخرج</div>
+                        <div class="about-feature"><i class="fa-solid fa-shirt"></i> زي مدرسي ووسائل نقل مجانية</div>
+                    </div>
+                    <h4 style="margin-top:20px;">التخصصات المتاحة:</h4>
+                    <div class="specializations">
+                        <span class="spec-tag active"><i class="fa-solid fa-bolt"></i> أنظمة الكهرباء المتكاملة</span>
+                        <span class="spec-tag"><i class="fa-solid fa-snowflake"></i> التبريد والتكييف</span>
+                        <span class="spec-tag"><i class="fa-solid fa-paint-roller"></i> تشطيبات ومعمارية</span>
+                        <span class="spec-tag"><i class="fa-solid fa-network-wired"></i> شبكات متخصصة</span>
+                    </div>
+                </div>
+                <div class="staff-cards">
+                    <div class="staff-card">
+                        <div class="staff-avatar"><i class="fa-solid fa-user-tie"></i></div>
+                        <h4 id="principal-name-2">الدكتور وائل حريز</h4>
+                        <p id="principal-title-2">المدير الأكاديمي</p>
+                    </div>
+                    <div class="staff-card highlight">
+                        <div class="staff-avatar"><i class="fa-solid fa-chalkboard-user"></i></div>
+                        <h4 id="dept-head-name-2">الأستاذ رجب عبدالجواد</h4>
+                        <p id="dept-head-title-2">رئيس قسم الكهرباء</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========== Footer ========== -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-brand">
+                    <i class="fa-solid fa-bolt-lightning text-warning"></i>
+                    <h3>قسم الكهرباء — مدرسة الشعراوي التطبيقية</h3>
+                </div>
+                <p>منصة تعليمية رقمية لطلاب قسم أنظمة الكهرباء المتكاملة. صُممت لتبسيط المفاهيم الهندسية وتنمية المهارات المهنية العملية.</p>
+                <div class="socials">
+                    <a href="#"><i class="fa-brands fa-facebook"></i></a>
+                    <a href="#"><i class="fa-brands fa-youtube"></i></a>
+                    <a href="#"><i class="fa-brands fa-whatsapp"></i></a>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <span>&copy; 2026 جميع الحقوق محفوظة — مدرسة الإمام محمد متولي الشعراوي للتكنولوجيا التطبيقية</span>
+                <span class="powered-by">Powered by <strong id="dev-name">Omar Sayed Abdelkader</strong></span>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="data.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>
