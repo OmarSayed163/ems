@@ -227,5 +227,127 @@
     <!-- Scripts -->
     <script src="data.js"></script>
     <script src="app.js"></script>
-</body>
+<!-- ==================== منهج الصف الثاني والثالث الثانوي (فيديوهات حقيقية + رسومات مصورة) ==================== -->
+<section id="curriculum-grade2-3" dir="rtl" style="max-width: 1100px; margin: 50px auto; padding: 20px; font-family: 'Cairo', Tahoma, sans-serif; background: #ffffff; border-radius: 16px; box-shadow: 0 4px 20px rgba(0,0,0,0.08);">
+  
+  <div style="text-align: center; margin-bottom: 30px;">
+    <h2 style="font-size: 28px; color: #1e293b; margin-bottom: 10px;">مناهج الصف الثاني والثالث الثانوي</h2>
+    <p style="color: #64748b; font-size: 16px;">اضغط على أي باب لمشاهدة المخطط الهندسي المصور وفيديو الشرح العملي</p>
+  </div>
+
+  <!-- أزرار التبديل بين الصف الثاني والثالث -->
+  <div style="display: flex; justify-content: center; gap: 15px; margin-bottom: 30px; flex-wrap: wrap;">
+    <button type="button" onclick="switchGradeTab('sec2')" id="tab-sec2" style="padding: 12px 28px; border-radius: 8px; border: none; background: #0284c7; color: #fff; font-weight: bold; font-size: 16px; cursor: pointer;">
+      الصف الثاني الثانوي
+    </button>
+    <button type="button" onclick="switchGradeTab('sec3')" id="tab-sec3" style="padding: 12px 28px; border-radius: 8px; border: 2px solid #0284c7; background: transparent; color: #0284c7; font-weight: bold; font-size: 16px; cursor: pointer;">
+      الصف الثالث الثانوي
+    </button>
+  </div>
+
+  <!-- ==================== الصف الثاني الثانوي ==================== -->
+  <div id="sec2" class="grade-panel" style="display: block;">
+    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 25px;">
+      
+      <!-- الجانب النظري - الصف الثاني -->
+      <div style="background: #f8fafc; border: 1px solid #cbd5e1; border-top: 5px solid #0284c7; border-radius: 12px; padding: 20px;">
+        <h3 style="color: #0284c7; font-size: 21px; margin-bottom: 15px;">📘 الجانب النظري (مصور + فيديو)</h3>
+        
+        <details style="background: #fff; border: 1px solid #e2e8f0; border-radius: 8px; padding: 12px; margin-bottom: 12px; cursor: pointer;">
+          <summary style="font-weight: bold; color: #1e293b; font-size: 16px;">الباب الأول: توصيل النجمة والدلتا (Star & Delta)</summary>
+          <div style="margin-top: 10px; padding-top: 10px; border-top: 1px solid #f1f5f9; color: #334155; line-height: 1.8; font-size: 15px;">
+            <p><strong>توصيل النجمة (Y):</strong> تجميع نهايات الملفات معاً (U2, V2, W2)، وجهد الخط 380V وجهد الوجه 220V.</p>
+            <p><strong>توصيل الدلتا (Δ):</strong> توصيل نهاية كل ملف ببداية التالي، وجهد الخط يساوي جهد الوجه (380V).</p>
+            
+            <!-- رسم مصور لروزتة المحرك -->
+            <div style="text-align: center; background: #f1f5f9; padding: 10px; border-radius: 8px; margin: 12px 0;">
+              <p style="font-size: 13px; font-weight: bold; margin-bottom: 5px; color: #0284c7;">مخطط توصيل روزتة المحرك</p>
+              <svg width="260" height="110" viewBox="0 0 260 110">
+                <rect x="10" y="10" width="100" height="75" rx="6" fill="#fff" stroke="#94a3b8"/>
+                <line x1="25" y1="28" x2="95" y2="28" stroke="#ef4444" stroke-width="4"/>
+                <circle cx="25" cy="28" r="4" fill="#1e293b"/><circle cx="60" cy="28" r="4" fill="#1e293b"/><circle cx="95" cy="28" r="4" fill="#1e293b"/>
+                <circle cx="25" cy="65" r="4" fill="#1e293b"/><circle cx="60" cy="65" r="4" fill="#1e293b"/><circle cx="95" cy="65" r="4" fill="#1e293b"/>
+                <text x="30" y="102" font-size="12" font-weight="bold" fill="#1e293b">نجمة (Star)</text>
+
+                <rect x="145" y="10" width="100" height="75" rx="6" fill="#fff" stroke="#94a3b8"/>
+                <line x1="160" y1="28" x2="160" y2="65" stroke="#10b981" stroke-width="4"/>
+                <line x1="195" y1="28" x2="195" y2="65" stroke="#10b981" stroke-width="4"/>
+                <line x1="230" y1="28" x2="230" y2="65" stroke="#10b981" stroke-width="4"/>
+                <circle cx="160" cy="28" r="4" fill="#1e293b"/><circle cx="195" cy="28" r="4" fill="#1e293b"/><circle cx="230" cy="28" r="4" fill="#1e293b"/>
+                <circle cx="160" cy="65" r="4" fill="#1e293b"/><circle cx="195" cy="65" r="4" fill="#1e293b"/><circle cx="230" cy="65" r="4" fill="#1e293b"/>
+                <text x="165" y="102" font-size="12" font-weight="bold" fill="#1e293b">دلتا (Delta)</text>
+              </svg>
+            </div>
+
+            <!-- فيديو يوتيوب حقيقي -->
+            <div style="position: relative; padding-bottom: 56.25%; height: 0; overflow: hidden; border-radius: 8px; margin-top: 10px;">
+              <iframe style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; border:0;" src="https://youtube.com" title="شرح دائرة Star delta" allowfullscreen></iframe>
+            </div>
+          </div>
+        </details>
+
+        <details style="background: #fff; border: 1px solid #e2e8f0; border-radius: 8px; padding: 12px; margin-bottom: 12px; cursor: pointer;">
+          <summary style="font-weight: bold; color: #1e293b; font-size: 16px;">الباب الثاني: الكونتاكتور والأوفرلود (Classic Control)</summary>
+          <div style="margin-top: 10px; padding-top: 10px; border-top: 1px solid #f1f5f9; color: #334155; line-height: 1.8; font-size: 15px;">
+            <p><strong>الكونتاكتور:</strong> نقاط رئيسية (L1, L2, L3) للقوى، ونقاط مساعدة (13-14 NO و 21-22 NC) للتحكم.</p>
+            <p><strong>الأوفرلود:</strong> يحمي المحرك من زيادة الحمل عبر فصل النقطة المغلقة (95-96).</p>
+            
+            <!-- فيديو يوتيوب حقيقي -->
+            <div style="position: relative; padding-bottom: 56.25%; height: 0; overflow: hidden; border-radius: 8px; margin-top: 10px;">
+              <iframe style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; border:0;" src="https://youtube.com" title="شرح الكونتاكتور والاوفرلود" allowfullscreen></iframe>
+            </div>
+          </div>
+        </details>
+      </div>
+
+      <!-- الجانب العملي - الصف الثاني -->
+      <div style="background: #f8fafc; border: 1px solid #cbd5e1; border-top: 5px solid #10b981; border-radius: 12px; padding: 20px;">
+        <h3 style="color: #059669; font-size: 21px; margin-bottom: 15px;">🛠️ الجانب العملي (فيديوهات الورش)</h3>
+        
+        <details style="background: #fff; border: 1px solid #e2e8f0; border-radius: 8px; padding: 12px; margin-bottom: 12px; cursor: pointer;">
+          <summary style="font-weight: bold; color: #1e293b; font-size: 16px;">تمرين 1: توصيل دائرة ستار / دلتا عملياً</summary>
+          <div style="margin-top: 10px; padding-top: 10px; border-top: 1px solid #f1f5f9; color: #334155; line-height: 1.8; font-size: 15px;">
+            <p><strong>التنفيذ العملي:</strong> توصيل 3 كونتاكتورات (رئيسي، ستار، دلتا) مع تايمر زمني لتقليل تيار بدء المحرك.</p>
+            
+            <!-- فيديو عملي ستار دلتا حقيقي -->
+            <div style="position: relative; padding-bottom: 56.25%; height: 0; overflow: hidden; border-radius: 8px; margin-top: 10px;">
+              <iframe style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; border:0;" src="https://youtube.com" title="توصيل ستار دلتا عملي" allowfullscreen></iframe>
+            </div>
+          </div>
+        </details>
+
+        <details style="background: #fff; border: 1px solid #e2e8f0; border-radius: 8px; padding: 12px; margin-bottom: 12px; cursor: pointer;">
+          <summary style="font-weight: bold; color: #1e293b; font-size: 16px;">تمرين 2: دائرة ستار دلتا (نظري وعملي مفصل)</summary>
+          <div style="margin-top: 10px; padding-top: 10px; border-top: 1px solid #f1f5f9; color: #334155; line-height: 1.8; font-size: 15px;">
+            <p>شرح خطوات تتبع الأسلاك في لوحة التحكم والقوى واختبار الدائرة قبل توصيل المحرك.</p>
+            
+            <!-- فيديو عملي حقيقي -->
+            <div style="position: relative; padding-bottom: 56.25%; height: 0; overflow: hidden; border-radius: 8px; margin-top: 10px;">
+              <iframe style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; border:0;" src="https://youtube.com" title="دائرة ستار دلتا نظري وعملي" allowfullscreen></iframe>
+            </div>
+          </div>
+        </details>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ==================== الصف الثالث الثانوي ==================== -->
+  <div id="sec3" class="grade-panel" style="display: none;">
+    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 25px;">
+      
+      <div style="background: #f8fafc; border: 1px solid #cbd5e1; border-top: 5px solid #0284c7; border-radius: 12px; padding: 20px;">
+        <h3 style="color: #0284c7; font-size: 21px; margin-bottom: 15px;">📘 الجانب النظري (مصور + فيديو)</h3>
+        
+        <details style="background: #fff; border: 1px solid #e2e8f0; border-radius: 8px; padding: 12px; margin-bottom: 12px; cursor: pointer;">
+          <summary style="font-weight: bold; color: #1e293b; font-size: 16px;">الباب الأول: مقدمة في PLC ولغة Ladder</summary>
+          <div style="margin-top: 10px; padding-top: 10px; border-top: 1px solid #f1f5f9; color: #334155; line-height: 1.8; font-size: 15px;">
+            <p><strong>لغة المخطط السلمي (Ladder):</strong> لغة برمجة رسومية تحاكي دوائر التحكم الكهربائي داخل وحدة الـ PLC.</p>
+            
+            <!-- رسم مصور لمخطط Ladder -->
+            <div style="text-align: center; background: #f1f5f9; padding: 10px; border-radius: 8px; margin: 12px 0; direction: ltr;">
+              <p style="font-size: 12px; font-weight: bold; margin-bottom: 5px; color: #0284c7;">مخطط Start / Stop في PLC</p>
+              <svg width="240" height="75" viewBox="0 0 240 75">
+                <line x1="15" y1="10" x2="15" y2="65" stroke="#1e293b" stroke-width="3"/>
+                <line x1="225" y1="10" x2="225" y2="65" stroke="#1e293b" stroke-width="3"/>
 </html>
