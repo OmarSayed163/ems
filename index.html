@@ -227,6 +227,95 @@
     <!-- Scripts -->
     <script src="data.js"></script>
     <script src="app.js"></script>
+<!-- ==================== منهج الصف الثاني والثالث الثانوي (النسخة الكاملة بالتصميم الداكن) ==================== -->
+<section id="curriculum-grade2-3" dir="rtl" style="max-width: 1150px; margin: 50px auto; padding: 30px 20px; font-family: 'Cairo', Tahoma, sans-serif; background: #0f172a; color: #f8fafc; border-radius: 16px; border: 1px solid #1e293b; box-shadow: 0 10px 30px rgba(0,0,0,0.4);">
+  
+  <div style="text-align: center; margin-bottom: 35px;">
+    <span style="background: rgba(56, 189, 248, 0.15); color: #38bdf8; padding: 6px 16px; border-radius: 20px; font-size: 14px; font-weight: bold;">تخصص أنظمة الكهرباء المتكاملة</span>
+    <h2 style="font-size: 30px; color: #ffffff; margin: 15px 0 10px;">مناهج الصف الثاني والثالث الثانوي</h2>
+    <p style="color: #94a3b8; font-size: 16px;">اختر الصف الدراسي ثم اضغط على أي باب لعرض المادة العلمية الكاملة، المخططات المصورة، وفيديوهات الشرح</p>
+  </div>
+
+  <!-- أزرار التبديل بين الصف الثاني والثالث -->
+  <div style="display: flex; justify-content: center; gap: 15px; margin-bottom: 35px; flex-wrap: wrap;">
+    <button type="button" onclick="openGradeSection('grade2-box', this)" class="grade-switch-btn" style="padding: 14px 32px; border-radius: 10px; border: 2px solid #38bdf8; background: #0284c7; color: #ffffff; font-weight: bold; font-size: 17px; cursor: pointer; transition: 0.3s;">
+      الصف الثاني الثانوي
+    </button>
+    <button type="button" onclick="openGradeSection('grade3-box', this)" class="grade-switch-btn" style="padding: 14px 32px; border-radius: 10px; border: 2px solid #38bdf8; background: transparent; color: #38bdf8; font-weight: bold; font-size: 17px; cursor: pointer; transition: 0.3s;">
+      الصف الثالث الثانوي
+    </button>
+  </div>
+
+  <!-- ========================================================================= -->
+  <!--                          منهج الصف الثاني الثانوي                          -->
+  <!-- ========================================================================= -->
+  <div id="grade2-box" class="grade-content-box" style="display: block;">
+    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(340px, 1fr)); gap: 25px;">
+      
+      <!-- الجانب النظري - الصف الثاني -->
+      <div style="background: #1e293b; border: 1px solid #334155; border-top: 4px solid #38bdf8; border-radius: 12px; padding: 22px;">
+        <h3 style="color: #38bdf8; font-size: 22px; margin-bottom: 18px; border-bottom: 1px solid #334155; padding-bottom: 10px;">📘 الجانب النظري (الصف الثاني)</h3>
+        
+        <!-- الباب 1 -->
+        <details style="background: #0f172a; border: 1px solid #334155; border-radius: 8px; padding: 14px; margin-bottom: 14px;">
+          <summary style="font-weight: bold; color: #f8fafc; font-size: 16px; cursor: pointer;">الباب الأول: دوائر التيار المتردد ثلاثي الأوجه (3-Phase)</summary>
+          <div style="margin-top: 12px; padding-top: 12px; border-top: 1px solid #1e293b; color: #cbd5e1; line-height: 1.9; font-size: 15px;">
+            <p><strong style="color: #38bdf8;">1. توليد التيار ثلاثي الأوجه:</strong> يتكون من 3 ملفات بينها زاوية طور 120 درجة كهربائية (L1, L2, L3) بالإضافة لخط التعادل (N).</p>
+            <p><strong style="color: #38bdf8;">2. توصيل النجمة (Star - Y):</strong> تجميع نهايات الملفات معاً. جهد الخط (VL = 380V) وجهد الوجه (Vph = 220V)، وتيار الخط يساوي تيار الوجه (IL = Iph).</p>
+            <p><strong style="color: #38bdf8;">3. توصيل الدلتا (Delta - Δ):</strong> توصيل نهاية كل ملف ببداية التالي. جهد الخط يساوي جهد الوجه (VL = Vph = 380V)، وتيار الخط (IL = √3 × Iph).</p>
+            <p><strong style="color: #38bdf8;">4. القدرة الكهربائية ومعامل القدرة:</strong> <code>P = √3 × VL × IL × Cos(φ)</code>. يتم تحسين معامل القدرة باستخدام لوحات مكثفات لتقليل التيار المسحوب والغرامات.</p>
+            
+            <!-- رسم مصور -->
+            <div style="text-align: center; background: #1e293b; padding: 12px; border-radius: 8px; margin: 12px 0;">
+              <p style="font-size: 13px; font-weight: bold; margin-bottom: 8px; color: #38bdf8;">مخطط توصيل روزتة المحرك (نجمة / دلتا)</p>
+              <svg width="260" height="105" viewBox="0 0 260 105">
+                <rect x="10" y="5" width="100" height="75" rx="6" fill="#0f172a" stroke="#475569"/>
+                <line x1="25" y1="25" x2="95" y2="25" stroke="#ef4444" stroke-width="4"/>
+                <circle cx="25" cy="25" r="4" fill="#fff"/><circle cx="60" cy="25" r="4" fill="#fff"/><circle cx="95" cy="25" r="4" fill="#fff"/>
+                <circle cx="25" cy="60" r="4" fill="#fff"/><circle cx="60" cy="60" r="4" fill="#fff"/><circle cx="95" cy="60" r="4" fill="#fff"/>
+                <text x="30" y="98" font-size="12" font-weight="bold" fill="#38bdf8">نجمة (Star)</text>
+
+                <rect x="145" y="5" width="100" height="75" rx="6" fill="#0f172a" stroke="#475569"/>
+                <line x1="160" y1="25" x2="160" y2="60" stroke="#10b981" stroke-width="4"/>
+                <line x1="195" y1="25" x2="195" y2="60" stroke="#10b981" stroke-width="4"/>
+                <line x1="230" y1="25" x2="230" y2="60" stroke="#10b981" stroke-width="4"/>
+                <circle cx="160" cy="25" r="4" fill="#fff"/><circle cx="195" cy="25" r="4" fill="#fff"/><circle cx="230" cy="25" r="4" fill="#fff"/>
+                <circle cx="160" cy="60" r="4" fill="#fff"/><circle cx="195" cy="60" r="4" fill="#fff"/><circle cx="230" cy="60" r="4" fill="#fff"/>
+                <text x="165" y="98" font-size="12" font-weight="bold" fill="#10b981">دلتا (Delta)</text>
+              </svg>
+            </div>
+            <a href="https://youtube.com" target="_blank" style="display: inline-block; background: #ef4444; color: #fff; padding: 8px 15px; border-radius: 6px; text-decoration: none; font-size: 14px; font-weight: bold; margin-top: 5px;">▶ مشاهدة شروحات الفيديو على يوتيوب</a>
+          </div>
+        </details>
+
+        <!-- الباب 2 -->
+        <details style="background: #0f172a; border: 1px solid #334155; border-radius: 8px; padding: 14px; margin-bottom: 14px;">
+          <summary style="font-weight: bold; color: #f8fafc; font-size: 16px; cursor: pointer;">الباب الثاني: لوحات التوزيع وحسابات القواطع والكابلات</summary>
+          <div style="margin-top: 12px; padding-top: 12px; border-top: 1px solid #1e293b; color: #cbd5e1; line-height: 1.9; font-size: 15px;">
+            <p><strong style="color: #38bdf8;">1. تدرج لوحات التوزيع:</strong> اللوحة العمومية (MDB) ← اللوحات الفرعية (SMDB) ← لوحات التوزيع النهائية (DB).</p>
+            <p><strong style="color: #38bdf8;">2. أنواع القواطع:</strong> القواطع المصغرة (MCB) للأحمال الصغيرة، القواطع المقولبة (MCCB) للأحمال الكبيرة، وقواطع التسرب الأرضي (RCD / ELCB) للحماية من الصعق الكهربائي.</p>
+            <p><strong style="color: #38bdf8;">3. قاعدة التنسيق والاختيار:</strong> يجب أن يتحقق الشرط <code>Ib ≤ In ≤ Iz</code> (تيار الحمل ≤ تيار القاطع ≤ أقصى تيار يتحمله الكابل)، مع مراعاة هبوط الجهد (Voltage Drop) ألا يتجاوز 3% للإنارة و5% للقوى.</p>
+            <a href="https://youtube.com" target="_blank" style="display: inline-block; background: #ef4444; color: #fff; padding: 8px 15px; border-radius: 6px; text-decoration: none; font-size: 14px; font-weight: bold; margin-top: 5px;">▶ مشاهدة شروحات الفيديو على يوتيوب</a>
+          </div>
+        </details>
+
+        <!-- الباب 3 -->
+        <details style="background: #0f172a; border: 1px solid #334155; border-radius: 8px; padding: 14px; margin-bottom: 14px;">
+          <summary style="font-weight: bold; color: #f8fafc; font-size: 16px; cursor: pointer;">الباب الثالث: التحكم الآلي الكلاسيكي (Classic Control)</summary>
+          <div style="margin-top: 12px; padding-top: 12px; border-top: 1px solid #1e293b; color: #cbd5e1; line-height: 1.9; font-size: 15px;">
+            <p><strong style="color: #38bdf8;">1. الكونتاكتور (Contactor):</strong> يتكون من ملف كهرومغناطيسي (A1, A2)، نقاط رئيسية للقوى (L1, L2, L3)، ونقاط مساعدة (13-14 NO للتعويض / Latch، و 21-22 NC للإنترلوك).</p>
+            <p><strong style="color: #38bdf8;">2. الأوفرلود الحراري (Overload):</strong> يحمي المحرك من زيادة التيار المستمرة عن طريق تمدد شرائح ثنائية المعدن وفصل نقطة التحكم المغلقة (95-96).</p>
+            <p><strong style="color: #38bdf8;">3. المؤقتات الزمنية (Timers):</strong> مؤقت تأخير التشغيل (On-Delay) ومؤقت تأخير الفصل (Off-Delay).</p>
+            <a href="https://youtube.com" target="_blank" style="display: inline-block; background: #ef4444; color: #fff; padding: 8px 15px; border-radius: 6px; text-decoration: none; font-size: 14px; font-weight: bold; margin-top: 5px;">▶ مشاهدة شروحات الفيديو على يوتيوب</a>
+          </div>
+        </details>
+
+        <!-- الباب 4 -->
+        <details style="background: #0f172a; border: 1px solid #334155; border-radius: 8px; padding: 14px;">
+          <summary style="font-weight: bold; color: #f8fafc; font-size: 16px; cursor: pointer;">الباب الرابع: الآلات الكهربائية وأنظمة التأريض</summary>
+          <div style="margin-top: 12px; padding-top: 12px; border-top: 1px solid #1e293b; color: #cbd5e1; line-height: 1.9; font-size: 15px;">
+            <p><strong style="color: #38bdf8;">1. المحركات الحثية والمحولات:</strong> نظرية المجال المغناطيسي الدوار، معامل الانزلاق (Slip)، وطرق تبريد وحماية محولات التوزيع (بوخلز ريلاي).</p>
+            <p><strong style="color: #38bdf8;">2. أنظمة التأريض (Earthing):</strong> ربط الأجسام المعدنية للأجهزة بشبكة أرضي ذات مقاومة منخفضة (أقل من 2 أوم) لحماية الأفراد والمعدات من تيارات التسرب والصواعق.</p>
 <!-- ==================== منهج الصف الثاني والثالث الثانوي (فيديوهات حقيقية + رسومات مصورة) ==================== -->
 <section id="curriculum-grade2-3" dir="rtl" style="max-width: 1100px; margin: 50px auto; padding: 20px; font-family: 'Cairo', Tahoma, sans-serif; background: #ffffff; border-radius: 16px; box-shadow: 0 4px 20px rgba(0,0,0,0.08);">
   
