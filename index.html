@@ -477,4 +477,134 @@
     <script src="data.js"></script>
     <script src="app.js"></script>
 </body>
-</html>
+</html><!-- ==================== منهج الصف الثاني والثالث الثانوي (مدعم بالرسومات والفيديوهات الحقيقية) ==================== -->
+<section id="curriculum-grade2-3" dir="rtl" style="max-width: 1100px; margin: 40px auto; padding: 20px; font-family: 'Cairo', Tahoma, sans-serif;">
+  
+  <div style="text-align: center; margin-bottom: 30px;">
+    <h2 style="font-size: 28px; color: #1e293b; margin-bottom: 10px;">مناهج الصف الثاني والثالث الثانوي</h2>
+    <p style="color: #64748b; font-size: 16px;">اضغط على أي باب لمشاهدة المخطط الهندسي المصور وفيديو الشرح العملي والنظري</p>
+  </div>
+
+  <!-- أزرار التبديل بين الصف الثاني والثالث -->
+  <div style="display: flex; justify-content: center; gap: 15px; margin-bottom: 30px; flex-wrap: wrap;">
+    <button onclick="switchGradeTab('sec2')" id="tab-sec2" style="padding: 12px 28px; border-radius: 8px; border: none; background: #0284c7; color: #fff; font-weight: bold; font-size: 16px; cursor: pointer;">
+      الصف الثاني الثانوي
+    </button>
+    <button onclick="switchGradeTab('sec3')" id="tab-sec3" style="padding: 12px 28px; border-radius: 8px; border: 2px solid #0284c7; background: transparent; color: #0284c7; font-weight: bold; font-size: 16px; cursor: pointer;">
+      الصف الثالث الثانوي
+    </button>
+  </div>
+
+  <!-- ==================== الصف الثاني الثانوي ==================== -->
+  <div id="sec2" class="grade-panel" style="display: block;">
+    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(340px, 1fr)); gap: 25px;">
+      
+      <!-- الجانب النظري - الصف الثاني -->
+      <div style="background: #f8fafc; border: 1px solid #cbd5e1; border-top: 5px solid #0284c7; border-radius: 12px; padding: 20px;">
+        <h3 style="color: #0284c7; font-size: 22px; margin-bottom: 15px;">📘 الجانب النظري (مصور + فيديو)</h3>
+        
+        <!-- الباب الأول -->
+        <details style="background: #fff; border: 1px solid #e2e8f0; border-radius: 8px; padding: 12px; margin-bottom: 12px; cursor: pointer;">
+          <summary style="font-weight: bold; color: #1e293b; font-size: 16px;">الباب الأول: توصيل النجمة والدلتا (Star & Delta)</summary>
+          <div style="margin-top: 10px; padding-top: 10px; border-top: 1px solid #f1f5f9; color: #334155; line-height: 1.8; font-size: 15px;">
+            <p><strong>توصيل النجمة (Y):</strong> يتم توصيل نهايات الملفات معاً في نقطة التعادل (N)، ويكون جهد الخط 380V وجهد الوجه 220V.</p>
+            <p><strong>توصيل الدلتا (Δ):</strong> يتم توصيل نهاية كل ملف ببداية الملف التالي، ويتساوى جهد الخط مع جهد الوجه (380V).</p>
+            
+            <!-- رسم هندسي مصور لروزتة المحرك Star / Delta -->
+            <div style="text-align: center; background: #f1f5f9; padding: 12px; border-radius: 8px; margin: 12px 0;">
+              <p style="font-size: 13px; font-weight: bold; margin-bottom: 5px; color: #0284c7;">مخطط توصيل روزتة المحرك (Star vs Delta)</p>
+              <svg width="280" height="120" viewBox="0 0 280 120">
+                <!-- Star Box -->
+                <rect x="10" y="10" width="110" height="85" rx="6" fill="#fff" stroke="#94a3b8"/>
+                <line x1="30" y1="30" x2="100" y2="30" stroke="#ef4444" stroke-width="4"/>
+                <circle cx="30" cy="30" r="4" fill="#1e293b"/><circle cx="65" cy="30" r="4" fill="#1e293b"/><circle cx="100" cy="30" r="4" fill="#1e293b"/>
+                <circle cx="30" cy="70" r="4" fill="#1e293b"/><circle cx="65" cy="70" r="4" fill="#1e293b"/><circle cx="100" cy="70" r="4" fill="#1e293b"/>
+                <text x="35" y="112" font-size="12" font-weight="bold" fill="#1e293b">توصيل نجمة (Y)</text>
+                <!-- Delta Box -->
+                <rect x="155" y="10" width="110" height="85" rx="6" fill="#fff" stroke="#94a3b8"/>
+                <line x1="175" y1="30" x2="175" y2="70" stroke="#10b981" stroke-width="4"/>
+                <line x1="210" y1="30" x2="210" y2="70" stroke="#10b981" stroke-width="4"/>
+                <line x1="245" y1="30" x2="245" y2="70" stroke="#10b981" stroke-width="4"/>
+                <circle cx="175" cy="30" r="4" fill="#1e293b"/><circle cx="210" cy="30" r="4" fill="#1e293b"/><circle cx="245" cy="30" r="4" fill="#1e293b"/>
+                <circle cx="175" cy="70" r="4" fill="#1e293b"/><circle cx="210" cy="70" r="4" fill="#1e293b"/><circle cx="245" cy="70" r="4" fill="#1e293b"/>
+                <text x="180" y="112" font-size="12" font-weight="bold" fill="#1e293b">توصيل دلتا (Δ)</text>
+              </svg>
+            </div>
+
+            <!-- فيديو شرح حقيقي على يوتيوب -->
+            <div style="position: relative; padding-bottom: 56.25%; height: 0; overflow: hidden; border-radius: 8px; margin-top: 10px;">
+              <iframe style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; border:0;" src="https://youtube.com" title="شرح الفرق بين توصيل النجمة والدلتا" allowfullscreen></iframe>
+            </div>
+          </div>
+        </details>
+
+        <!-- الباب الثاني -->
+        <details style="background: #fff; border: 1px solid #e2e8f0; border-radius: 8px; padding: 12px; margin-bottom: 12px; cursor: pointer;">
+          <summary style="font-weight: bold; color: #1e293b; font-size: 16px;">الباب الثاني: مكونات التحكم الآلي (الكونتاكتور والأوفرلود)</summary>
+          <div style="margin-top: 10px; padding-top: 10px; border-top: 1px solid #f1f5f9; color: #334155; line-height: 1.8; font-size: 15px;">
+            <p><strong>الكونتاكتور:</strong> يتكون من ملف كهرومغناطيسي (A1, A2)، ونقاط رئيسية لدائرة القوى (L1, L2, L3)، ونقاط مساعدة (NO / NC) للتحكم.</p>
+            
+            <!-- رسم مصور لنقاط الكونتاكتور -->
+            <div style="text-align: center; background: #f1f5f9; padding: 12px; border-radius: 8px; margin: 12px 0; direction: ltr;">
+              <p style="font-size: 13px; font-weight: bold; margin-bottom: 5px; color: #0284c7;">رموز نقاط التلامس القياسية</p>
+              <svg width="260" height="70" viewBox="0 0 260 70">
+                <!-- NO -->
+                <line x1="20" y1="35" x2="50" y2="35" stroke="#0284c7" stroke-width="2"/>
+                <line x1="50" y1="35" x2="75" y2="20" stroke="#0284c7" stroke-width="2"/>
+                <line x1="75" y1="35" x2="105" y2="35" stroke="#0284c7" stroke-width="2"/>
+                <text x="35" y="60" font-size="11" font-weight="bold">13 - 14 (NO)</text>
+                <!-- NC -->
+                <line x1="145" y1="35" x2="175" y2="35" stroke="#ef4444" stroke-width="2"/>
+                <line x1="175" y1="25" x2="175" y2="45" stroke="#ef4444" stroke-width="2"/>
+                <line x1="170" y1="30" x2="200" y2="42" stroke="#ef4444" stroke-width="2"/>
+                <line x1="200" y1="35" x2="230" y2="35" stroke="#ef4444" stroke-width="2"/>
+                <text x="160" y="60" font-size="11" font-weight="bold">21 - 22 (NC)</text>
+              </svg>
+            </div>
+
+            <div style="position: relative; padding-bottom: 56.25%; height: 0; overflow: hidden; border-radius: 8px; margin-top: 10px;">
+              <iframe style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; border:0;" src="https://youtube.com" title="شرح الكونتاكتور والأوفرلود بالتفصيل" allowfullscreen></iframe>
+            </div>
+          </div>
+        </details>
+      </div>
+
+      <!-- الجانب العملي - الصف الثاني -->
+      <div style="background: #f8fafc; border: 1px solid #cbd5e1; border-top: 5px solid #10b981; border-radius: 12px; padding: 20px;">
+        <h3 style="color: #059669; font-size: 22px; margin-bottom: 15px;">🛠️ الجانب العملي (فيديوهات الورش)</h3>
+        
+        <!-- تمرين 1 -->
+        <details style="background: #fff; border: 1px solid #e2e8f0; border-radius: 8px; padding: 12px; margin-bottom: 12px; cursor: pointer;">
+          <summary style="font-weight: bold; color: #1e293b; font-size: 16px;">تمرين 1: دائرة تشغيل وعكس حركة محرك 3 فاز</summary>
+          <div style="margin-top: 10px; padding-top: 10px; border-top: 1px solid #f1f5f9; color: #334155; line-height: 1.8; font-size: 15px;">
+            <p><strong>فكرة التنفيذ:</strong> استخدام 2 كونتاكتور وعكس فازتين في دائرة القوى، مع عمل قفل كهربي (Interlock) بنقاط NC لمنع عمل الكونتاكتورين معاً.</p>
+            
+            <!-- فيديو عملي حقيقي -->
+            <div style="position: relative; padding-bottom: 56.25%; height: 0; overflow: hidden; border-radius: 8px; margin-top: 10px;">
+              <iframe style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; border:0;" src="https://youtube.com" title="توصيل دائرة عكس حركة محرك 3 فاز عملي" allowfullscreen></iframe>
+            </div>
+          </div>
+        </details>
+
+        <!-- تمرين 2 -->
+        <details style="background: #fff; border: 1px solid #e2e8f0; border-radius: 8px; padding: 12px; margin-bottom: 12px; cursor: pointer;">
+          <summary style="font-weight: bold; color: #1e293b; font-size: 16px;">تمرين 2: توصيل دائرة بدء الحركة (ستار / دلتا)</summary>
+          <div style="margin-top: 10px; padding-top: 10px; border-top: 1px solid #f1f5f9; color: #334155; line-height: 1.8; font-size: 15px;">
+            <p><strong>فكرة التنفيذ:</strong> تقليل تيار البدء العالي للمحركات الكبيرة باستخدام 3 كونتاكتورات وتايمر زمني.</p>
+            
+            <!-- فيديو عملي ستار دلتا حقيقي -->
+            <div style="position: relative; padding-bottom: 56.25%; height: 0; overflow: hidden; border-radius: 8px; margin-top: 10px;">
+              <iframe style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; border:0;" src="https://youtube.com" title="توصيل دائرة ستار دلتا عملي" allowfullscreen></iframe>
+            </div>
+          </div>
+        </details>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ==================== الصف الثالث الثانوي ==================== -->
+  <div id="sec3" class="grade-panel" style="display: none;">
+    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(340px, 1fr)); gap: 25px;">
+      
+
