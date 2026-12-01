@@ -237,98 +237,82 @@
   </div>
 
   <!-- ========================================================================= -->
-  <!--                     القسم الأول: منهج الصف الثاني الثانوي                  --><!-- ==================== 1. منهج ومشاريع الصف الثاني الثانوي ==================== -->
-<section id="grade2-section" dir="rtl" style="max-width: 1150px; margin: 40px auto; padding: 25px; font-family: 'Cairo', Tahoma, sans-serif; background: #0f172a; color: #f8fafc; border-radius: 16px; border: 2px solid #0284c7;">
-  <h2 style="text-align: center; color: #38bdf8; font-size: 26px; margin-bottom: 20px;">⚡ منهج ومشاريع الصف الثاني الثانوي</h2>
-  
-  <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 18px;">
-    <!-- نظري -->
-    <div style="background: #1e293b; padding: 18px; border-radius: 10px; border-top: 4px solid #38bdf8;">
-      <h3 style="color: #38bdf8; font-size: 18px; margin-bottom: 10px;">📘 الجانب النظري</h3>
-      <ul style="color: #cbd5e1; font-size: 14px; line-height: 1.9; padding-right: 18px;">
-        <li><strong>دوائر 3-Phase:</strong> توصيل النجمة (VL=380V, Vph=220V) وتوصيل الدلتا (VL=Vph=380V).</li>
-        <li><strong>لوحات التوزيع:</strong> تدرج اللوحات (MDB ← SMDB ← DB) وقاعدة اختيار القاطع (Ib ≤ In ≤ Iz).</li>
-        <li><strong>التحكم الآلي:</strong> الكونتاكتور (نقاط 13-14 NO للتعويض، 21-22 NC للإنترلوك) والأوفرلود (95-96).</li>
-        <li><strong>التأريض والمحولات:</strong> حماية المحولات ببوخلز ريلاي، وتصميم بئر الأرضي (< 2 أوم).</li>
-      </ul>
+  <!--                     القسم <!-- ==================== 1. منهج ومشاريع الصف الثاني الثانوي (شرح تفصيلي + صور) ==================== -->
+<section id="grade2-full" dir="rtl" style="max-width: 1150px; margin: 40px auto; padding: 25px; font-family: 'Cairo', Tahoma, sans-serif; background: #0f172a; color: #f8fafc; border-radius: 16px; border: 2px solid #0284c7;">
+  <h2 style="text-align: center; color: #38bdf8; font-size: 26px; margin-bottom: 8px;">⚡ الصف الثاني الثانوي — أنظمة الكهرباء المتكاملة</h2>
+  <p style="text-align: center; color: #94a3b8; font-size: 15px; margin-bottom: 25px;">اضغط على أي عنصر أو باب لعرض الشرح الهندسي التفصيلي الكامل</p>
+
+  <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(310px, 1fr)); gap: 20px;">
+    
+    <!-- الجانب النظري -->
+    <div style="background: #1e293b; padding: 18px; border-radius: 12px; border-top: 4px solid #38bdf8;">
+      <h3 style="color: #38bdf8; font-size: 19px; margin-bottom: 15px;">📘 الجانب النظري (اضغط للشرح التفصيلي)</h3>
+      
+      <details style="background: #0f172a; padding: 12px; border-radius: 8px; margin-bottom: 10px; border: 1px solid #334155;">
+        <summary style="font-weight: bold; color: #fff; cursor: pointer;">1. دوائر التيار المتردد (Star & Delta)</summary>
+        <p style="color: #cbd5e1; font-size: 14px; line-height: 1.8; margin-top: 10px;">
+          <strong>توصيل النجمة (Y):</strong> تجميع نهايات الملفات معاً؛ جهد الخط 380V وجهد الوجه 220V، وتيار الخط = تيار الوجه.<br>
+          <strong>توصيل الدلتا (Δ):</strong> نهاية كل ملف ببداية التالي؛ جهد الخط = جهد الوجه (380V)، وتيار الخط = √3 × تيار الوجه.<br>
+          <strong>تحسين معامل القدرة:</strong> إضافة مكثفات توازي لتقليل القدرة غير الفعالة (KVAR) وخفض التيار المسحوب.
+        </p>
+      </details>
+
+      <details style="background: #0f172a; padding: 12px; border-radius: 8px; margin-bottom: 10px; border: 1px solid #334155;">
+        <summary style="font-weight: bold; color: #fff; cursor: pointer;">2. لوحات التوزيع وحسابات القواطع والكابلات</summary>
+        <p style="color: #cbd5e1; font-size: 14px; line-height: 1.8; margin-top: 10px;">
+          <strong>تدرج اللوحات:</strong> اللوحة الرئيسية (MDB) ← الفرعية (SMDB) ← النهائية (DB).<br>
+          <strong>قاعدة الاختيار:</strong> <code>Ib ≤ In ≤ Iz</code> (تيار الحمل ≤ تيار القاطع ≤ تحمل الكابل).<br>
+          <strong>أنواع القواطع:</strong> MCB للأحمال الصغيرة، MCCB للأحمال الكبيرة، وقواطع RCD للحماية من الصعق الكهربائي.
+        </p>
+      </details>
+
+      <details style="background: #0f172a; padding: 12px; border-radius: 8px; border: 1px solid #334155;">
+        <summary style="font-weight: bold; color: #fff; cursor: pointer;">3. مكونات التحكم الآلي (Classic Control)</summary>
+        <p style="color: #cbd5e1; font-size: 14px; line-height: 1.8; margin-top: 10px;">
+          <strong>الكونتاكتور:</strong> نقاط رئيسية (L1, L2, L3) للقوى، ومساعدة (13-14 NO للتعويض، 21-22 NC للإنترلوك).<br>
+          <strong>الأوفرلود الحراري:</strong> يحمي المحرك من زيادة التيار المستمرة بفصل نقطة التحكم (95-96).<br>
+          <strong>المؤقتات الزمنية:</strong> مؤقت تأخير التشغيل (On-Delay) وتأخير الفصل (Off-Delay).
+        </p>
+      </details>
     </div>
 
-    <!-- عملي -->
-    <div style="background: #1e293b; padding: 18px; border-radius: 10px; border-top: 4px solid #10b981;">
-      <h3 style="color: #10b981; font-size: 18px; margin-bottom: 10px;">🛠️ الجانب العملي (الورش)</h3>
-      <ul style="color: #cbd5e1; font-size: 14px; line-height: 1.9; padding-right: 18px;">
-        <li><strong>عكس حركة محرك 3 فاز:</strong> عكس فازتين في القوى مع قفل كهربي (Interlock) في التحكم.</li>
-        <li><strong>دائرة ستار / دلتا:</strong> تشغيل المحرك بـ 3 كونتاكتورات وتايمر لتقليل تيار البدء للثلث.</li>
-        <li><strong>تجميع اللوحات:</strong> تركيب البارات النحاسية وتوزيع الأحمال وكبس الترامل الهيدروليكية.</li>
-        <li><strong>القياسات الميدانية:</strong> اختبار العزل بالميجر (≥ 1MΩ) وقياس مقاومة الأرضي.</li>
-      </ul>
+    <!-- الجانب العملي -->
+    <div style="background: #1e293b; padding: 18px; border-radius: 12px; border-top: 4px solid #10b981;">
+      <h3 style="color: #10b981; font-size: 19px; margin-bottom: 15px;">🛠️ الجانب العملي (اضغط لخطوات التنفيذ)</h3>
+      
+      <details style="background: #0f172a; padding: 12px; border-radius: 8px; margin-bottom: 10px; border: 1px solid #334155;">
+        <summary style="font-weight: bold; color: #fff; cursor: pointer;">تمرين 1: تشغيل وعكس حركة محرك 3 فاز</summary>
+        <p style="color: #cbd5e1; font-size: 14px; line-height: 1.8; margin-top: 10px;">
+          <strong>دائرة القوى:</strong> عكس فازتين (L1 مع L3) في الكونتاكتور الثاني.<br>
+          <strong>دائرة التحكم:</strong> توصيل قفل كهربي (Electrical Interlock) بأخذ نقطة مغلقة NC من كل كونتاكتور في طريق ملف الآخر لمنع حدوث قصر.
+        </p>
+      </details>
+
+      <details style="background: #0f172a; padding: 12px; border-radius: 8px; margin-bottom: 10px; border: 1px solid #334155;">
+        <summary style="font-weight: bold; color: #fff; cursor: pointer;">تمرين 2: دائرة بدء الحركة (ستار / دلتا)</summary>
+        <p style="color: #cbd5e1; font-size: 14px; line-height: 1.8; margin-top: 10px;">
+          توصيل 3 كونتاكتورات (رئيسي K1، دلتا K2، ستار K3) مع تايمر زمني؛ يبدأ المحرك ستار (K1+K3) لخفض تيار البدء للثلث، ثم ينتقل لدلتا (K1+K2) بعد 7 ثوانٍ.
+        </p>
+      </details>
+
+      <details style="background: #0f172a; padding: 12px; border-radius: 8px; border: 1px solid #334155;">
+        <summary style="font-weight: bold; color: #fff; cursor: pointer;">تمرين 3: اختبارات العزل (Megger) والأرضي</summary>
+        <p style="color: #cbd5e1; font-size: 14px; line-height: 1.8; margin-top: 10px;">
+          <strong>جهاز الميجر:</strong> فحص عزل الكابلات بجهد 500V/1000V (المقبول ≥ 1 ميجا أوم).<br>
+          <strong>جهاز الأرضي:</strong> قياس مقاومة بئر الأرضي بالأوتاد (المقبول أقل من 2 أوم).
+        </p>
+      </details>
     </div>
 
-    <!-- مشاريع وابتكارات الصف الثاني -->
-    <div style="background: #1e293b; padding: 18px; border-radius: 10px; border-top: 4px solid #f59e0b;">
-      <h3 style="color: #fbbf24; font-size: 18px; margin-bottom: 10px;">💡 مشاريع وابتكارات الصف الثاني</h3>
-      <!-- رسم توضيحي لمشروع ATS -->
-      <div style="background: #0f172a; padding: 10px; border-radius: 8px; text-align: center; margin-bottom: 10px;">
-        <svg width="220" height="70" viewBox="0 0 220 70">
-          <rect x="10" y="10" width="60" height="25" rx="4" fill="#0284c7"/><text x="40" y="26" font-size="10" fill="#fff" text-anchor="middle">كهرباء الشبكة</text>
-          <rect x="150" y="10" width="60" height="25" rx="4" fill="#10b981"/><text x="180" y="26" font-size="10" fill="#fff" text-anchor="middle">المولد الاحتياطي</text>
-          <rect x="75" y="42" width="70" height="22" rx="4" fill="#f59e0b"/><text x="110" y="57" font-size="10" fill="#000" font-weight="bold" text-anchor="middle">لوحة ATS</text>
-          <line x1="40" y1="35" x2="90" y2="42" stroke="#38bdf8" stroke-width="2"/>
-          <line x1="180" y1="35" x2="130" y2="42" stroke="#10b981" stroke-width="2"/>
-        </svg>
-      </div>
+    <!-- صور مشاريع وابتكارات الصف الثاني -->
+    <div style="background: #1e293b; padding: 18px; border-radius: 12px; border-top: 4px solid #f59e0b;">
+      <h3 style="color: #fbbf24; font-size: 19px; margin-bottom: 15px;">💡 مشاريع وابتكارات الصف الثاني</h3>
+      <img src="https://unsplash.com" alt="لوحات التحكم الكهربائي" style="width: 100%; height: 150px; object-fit: cover; border-radius: 8px; margin-bottom: 12px; border: 1px solid #475569;">
       <ul style="color: #cbd5e1; font-size: 14px; line-height: 1.8; padding-right: 18px;">
-        <li><strong>لوحة التحويل التلقائي (ATS):</strong> التبديل الذكي بين كهرباء الحكومة والمولد عند الانقطاع.</li>
-        <li><strong>نظام ترشيد الإنارة الذكي:</strong> التحكم التلقائي في إضاءة الممرات بحساسات الحركة والضوء.</li>
-      </ul>
-    </div>
-  </div>
-<!-- ==================== 2. منهج ومشاريع الصف الثالث الثانوي ==================== -->
-<section id="grade3-section" dir="rtl" style="max-width: 1150px; margin: 40px auto; padding: 25px; font-family: 'Cairo', Tahoma, sans-serif; background: #0f172a; color: #f8fafc; border-radius: 16px; border: 2px solid #10b981;">
-  <h2 style="text-align: center; color: #10b981; font-size: 26px; margin-bottom: 20px;">⚡ منهج ومشاريع الصف الثالث الثانوي</h2>
-  
-  <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 18px;">
-    <!-- نظري -->
-    <div style="background: #1e293b; padding: 18px; border-radius: 10px; border-top: 4px solid #38bdf8;">
-      <h3 style="color: #38bdf8; font-size: 18px; margin-bottom: 10px;">📘 الجانب النظري</h3>
-      <ul style="color: #cbd5e1; font-size: 14px; line-height: 1.9; padding-right: 18px;">
-        <li><strong>المتحكمات المنطقية (PLC):</strong> وحدة CPU، مداخل I0.0، مخارج Q0.0، والبرمجة بلغة Ladder.</li>
-        <li><strong>مغيرات السرعة (VFD):</strong> مراحل التحويل (Rectifier ← DC Bus ← IGBT) وتثبيت نسبة V/f.</li>
-        <li><strong>التيار الخفيف (Light Current):</strong> أنظمة إنذار الحريق المعنونة (Addressable) وكاميرات IP.</li>
-        <li><strong>إدارة المباني (BMS) والطاقة الشمسية:</strong> أنظمة On-Grid و Off-Grid ومنظمات MPPT.</li>
+        <li><strong>لوحة التحويل التلقائي (ATS):</strong> ابتكار لوحة تفصل كهرباء الشبكة وتشغل المولد الاحتياطي تلقائياً خلال ثوانٍ دون تدخل بشري.</li>
+        <li><strong>لوحة تحسين معامل القدرة الآلية:</strong> استخدام متحكم ذكي لإدخال مكثفات التعويض آلياً حسب الأحمال الصناعية.</li>
       </ul>
     </div>
 
-    <!-- عملي -->
-    <div style="background: #1e293b; padding: 18px; border-radius: 10px; border-top: 4px solid #10b981;">
-      <h3 style="color: #10b981; font-size: 18px; margin-bottom: 10px;">🛠️ الجانب العملي (الورش)</h3>
-      <ul style="color: #cbd5e1; font-size: 14px; line-height: 1.9; padding-right: 18px;">
-        <li><strong>برمجة PLC:</strong> تنفيذ دوائر التبديل التلقائي للمضخات وخطوط الإنتاج بالحساسات.</li>
-        <li><strong>ضبط الإنفرتر (VFD):</strong> برمجة زمن التسارع والتباطؤ وربط مقاومة خارجية للسرعة.</li>
-        <li><strong>إنذار الحريق:</strong> تمديد كابلات مقاومة للحريق وتركيب مقاومة نهاية الخط (EOL).</li>
-        <li><strong>الطاقة الشمسية:</strong> توصيل الألواح (توالي/توازي) وقياس جهد الدائرة المفتوحة (Voc).</li>
-      </ul>
-    </div>
-
-    <!-- مشاريع وابتكارات الصف الثالث -->
-    <div style="background: #1e293b; padding: 18px; border-radius: 10px; border-top: 4px solid #f59e0b;">
-      <h3 style="color: #fbbf24; font-size: 18px; margin-bottom: 10px;">🚀 مشاريع وابتكارات الصف الثالث</h3>
-      <!-- رسم توضيحي لمشروع الطاقة الشمسية الذكية -->
-      <div style="background: #0f172a; padding: 10px; border-radius: 8px; text-align: center; margin-bottom: 10px;">
-        <svg width="220" height="70" viewBox="0 0 220 70">
-          <rect x="10" y="10" width="55" height="25" rx="4" fill="#0284c7"/><text x="37" y="26" font-size="9" fill="#fff" text-anchor="middle">ألواح شمسية</text>
-          <rect x="82" y="10" width="55" height="25" rx="4" fill="#f59e0b"/><text x="110" y="26" font-size="9" fill="#000" font-weight="bold" text-anchor="middle">إنفرتر هجين</text>
-          <rect x="155" y="10" width="55" height="25" rx="4" fill="#10b981"/><text x="182" y="26" font-size="9" fill="#fff" text-anchor="middle">مبنى ذكي BMS</text>
-          <line x1="65" y1="22" x2="82" y2="22" stroke="#fff" stroke-width="2"/>
-          <line x1="137" y1="22" x2="155" y2="22" stroke="#fff" stroke-width="2"/>
-          <text x="110" y="58" font-size="10" fill="#94a3b8" text-anchor="middle">نظام طاقة نظيفة وأتمتة متكاملة</text>
-        </svg>
-      </div>
-      <ul style="color: #cbd5e1; font-size: 14px; line-height: 1.8; padding-right: 18px;">
-        <li><strong>محطة طاقة شمسية متتبعة للشمس:</strong> تحريك الألواح آلياً عبر PLC وحساسات ضوئية لزيادة الكفاءة 30%.</li>
-        <li><strong>نظام التحكم الذكي عبر الهاتف (IoT):</strong> مراقبة أحمال المبنى وفصلها عن بُعد عبر الإنترنت.</li>
-      </ul>
-    </div>
   </div>
-</section>
 </section>
