@@ -315,4 +315,78 @@
     </div>
 
   </div>
+<!-- ==================== 2. منهج ومشاريع الصف الثالث الثانوي (شرح تفصيلي + صور) ==================== -->
+<section id="grade3-full" dir="rtl" style="max-width: 1150px; margin: 40px auto; padding: 25px; font-family: 'Cairo', Tahoma, sans-serif; background: #0f172a; color: #f8fafc; border-radius: 16px; border: 2px solid #10b981;">
+  <h2 style="text-align: center; color: #10b981; font-size: 26px; margin-bottom: 8px;">⚡ الصف الثالث الثانوي — الأتمتة والأنظمة الذكية</h2>
+  <p style="text-align: center; color: #94a3b8; font-size: 15px; margin-bottom: 25px;">اضغط على أي عنصر أو باب لعرض الشرح الهندسي التفصيلي الكامل</p>
+
+  <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(310px, 1fr)); gap: 20px;">
+    
+    <!-- الجانب النظري -->
+    <div style="background: #1e293b; padding: 18px; border-radius: 12px; border-top: 4px solid #38bdf8;">
+      <h3 style="color: #38bdf8; font-size: 19px; margin-bottom: 15px;">📘 الجانب النظري (اضغط للشرح التفصيلي)</h3>
+      
+      <details style="background: #0f172a; padding: 12px; border-radius: 8px; margin-bottom: 10px; border: 1px solid #334155;">
+        <summary style="font-weight: bold; color: #fff; cursor: pointer;">1. المتحكمات المنطقية (PLC & Ladder)</summary>
+        <p style="color: #cbd5e1; font-size: 14px; line-height: 1.8; margin-top: 10px;">
+          <strong>مكونات الوحدة:</strong> المعالج (CPU)، مداخل رقمية وتماثلية (Inputs: I0.0) للحساسات، ومخارج (Outputs: Q0.0) لتشغيل الكونتاكتورات.<br>
+          <strong>لغة Ladder:</strong> برمجة الدوائر باستخدام التلامسات المفتوحة والمغلقة والمؤقتات (TON) والعدادات (CTU).
+        </p>
+      </details>
+
+      <details style="background: #0f172a; padding: 12px; border-radius: 8px; margin-bottom: 10px; border: 1px solid #334155;">
+        <summary style="font-weight: bold; color: #fff; cursor: pointer;">2. مغيرات السرعة (VFD / Inverters)</summary>
+        <p style="color: #cbd5e1; font-size: 14px; line-height: 1.8; margin-top: 10px;">
+          <strong>مراحل التحويل:</strong> موحد تيار (Rectifier AC/DC) ← مكثفات تنعيم (DC Bus) ← عاكس ترانزستورات (IGBT Inverter).<br>
+          <strong>التحكم:</strong> تغيير التردد والجهد بنسبة ثابتة (V/f) للتحكم في سرعة المحرك دون فقد العزم وتوفير الطاقة.
+        </p>
+      </details>
+
+      <details style="background: #0f172a; padding: 12px; border-radius: 8px; border: 1px solid #334155;">
+        <summary style="font-weight: bold; color: #fff; cursor: pointer;">3. التيار الخفيف وإدارة المباني (BMS)</summary>
+        <p style="color: #cbd5e1; font-size: 14px; line-height: 1.8; margin-top: 10px;">
+          <strong>إنذار الحريق:</strong> النظام التقليدي (Conventional) يحدد المنطقة، والمعنون (Addressable) يحدد عنوان الحساس بدقة.<br>
+          <strong>إدارة المباني (BMS):</strong> التحكم المركزي الذكي في التكييف والإنارة والمضخات وكاميرات المراقبة IP.
+        </p>
+      </details>
+    </div>
+
+    <!-- الجانب العملي -->
+    <div style="background: #1e293b; padding: 18px; border-radius: 12px; border-top: 4px solid #10b981;">
+      <h3 style="color: #10b981; font-size: 19px; margin-bottom: 15px;">🛠️ الجانب العملي (اضغط لخطوات التنفيذ)</h3>
+      
+      <details style="background: #0f172a; padding: 12px; border-radius: 8px; margin-bottom: 10px; border: 1px solid #334155;">
+        <summary style="font-weight: bold; color: #fff; cursor: pointer;">تمرين 1: برمجة PLC للتبديل بين المضخات</summary>
+        <p style="color: #cbd5e1; font-size: 14px; line-height: 1.8; margin-top: 10px;">
+          ربط حساس مستوى المياه على المدخل I0.0 وكتابة برنامج التبديل التلقائي (Alternating) لتشغيل مضختين بالتناوب عبر Q0.0 و Q0.1.
+        </p>
+      </details>
+
+      <details style="background: #0f172a; padding: 12px; border-radius: 8px; margin-bottom: 10px; border: 1px solid #334155;">
+        <summary style="font-weight: bold; color: #fff; cursor: pointer;">تمرين 2: ضبط معاملات الإنفرتر (VFD)</summary>
+        <p style="color: #cbd5e1; font-size: 14px; line-height: 1.8; margin-top: 10px;">
+          إدخال بيانات لوحة المحرك (الجهد، التيار، التردد 50Hz)، ضبط زمن التسارع والتباطؤ، وتوصيل مقاومة خارجية لتغيير السرعة.
+        </p>
+      </details>
+
+      <details style="background: #0f172a; padding: 12px; border-radius: 8px; border: 1px solid #334155;">
+        <summary style="font-weight: bold; color: #fff; cursor: pointer;">تمرين 3: توصيل لوحة إنذار الحريق والطاقة الشمسية</summary>
+        <p style="color: #cbd5e1; font-size: 14px; line-height: 1.8; margin-top: 10px;">
+          تمديد كابلات مقاومة للحريق وتركيب مقاومة نهاية الخط (EOL)، وتوصيل الألواح الشمسية (توالي/توازي) مع منظم MPPT.
+        </p>
+      </details>
+    </div>
+
+    <!-- صور مشاريع وابتكارات الصف الثالث -->
+    <div style="background: #1e293b; padding: 18px; border-radius: 12px; border-top: 4px solid #f59e0b;">
+      <h3 style="color: #fbbf24; font-size: 19px; margin-bottom: 15px;">🚀 مشاريع وابتكارات الصف الثالث</h3>
+      <img src="https://unsplash.com" alt="الطاقة الشمسية والأتمتة الذكية" style="width: 100%; height: 150px; object-fit: cover; border-radius: 8px; margin-bottom: 12px; border: 1px solid #475569;">
+      <ul style="color: #cbd5e1; font-size: 14px; line-height: 1.8; padding-right: 18px;">
+        <li><strong>محطة طاقة شمسية ذكية متتبعة للشمس:</strong> تحريك الألواح آلياً عبر وحدة PLC وحساسات ضوئية لزيادة الكفاءة بنسبة 30%.</li>
+        <li><strong>نظام التحكم في المنازل والمباني عبر IoT:</strong> مراقبة استهلاك الكهرباء وفصل الأحمال عن بُعد عبر الهاتف المحمول.</li>
+      </ul>
+    </div>
+
+  </div>
 </section>
+
