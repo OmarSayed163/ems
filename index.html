@@ -1,3 +1,123 @@
+<!-- ==================== منهج الصف الثاني والثالث الثانوي (تفاعلي بشرح تفصيلي) ==================== -->
+<section id="curriculum-grade2-3" dir="rtl" style="max-width: 1100px; margin: 40px auto; padding: 20px; font-family: 'Cairo', Tahoma, sans-serif;">
+  
+  <div style="text-align: center; margin-bottom: 30px;">
+    <h2 style="font-size: 28px; color: #1e293b; margin-bottom: 10px;">مناهج الصف الثاني والثالث الثانوي</h2>
+    <p style="color: #64748b; font-size: 16px;">اضغط على أي باب لعرض الشرح التفصيلي والخطوات العملية</p>
+  </div>
+
+  <!-- أزرار التبديل بين الصف الثاني والثالث -->
+  <div style="display: flex; justify-content: center; gap: 15px; margin-bottom: 30px; flex-wrap: wrap;">
+    <button onclick="switchGradeTab('sec2')" id="tab-sec2" style="padding: 12px 28px; border-radius: 8px; border: none; background: #0284c7; color: #fff; font-weight: bold; font-size: 16px; cursor: pointer;">
+      الصف الثاني الثانوي
+    </button>
+    <button onclick="switchGradeTab('sec3')" id="tab-sec3" style="padding: 12px 28px; border-radius: 8px; border: 2px solid #0284c7; background: transparent; color: #0284c7; font-weight: bold; font-size: 16px; cursor: pointer;">
+      الصف الثالث الثانوي
+    </button>
+  </div>
+
+  <!-- ==================== الصف الثاني الثانوي ==================== -->
+  <div id="sec2" class="grade-panel" style="display: block;">
+    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 25px;">
+      
+      <!-- الجانب النظري - الصف الثاني -->
+      <div style="background: #f8fafc; border: 1px solid #cbd5e1; border-top: 5px solid #0284c7; border-radius: 12px; padding: 20px;">
+        <h3 style="color: #0284c7; font-size: 22px; margin-bottom: 15px;">📘 الجانب النظري (اضغط للشرح)</h3>
+        
+        <details style="background: #fff; border: 1px solid #e2e8f0; border-radius: 8px; padding: 12px; margin-bottom: 12px; cursor: pointer;">
+          <summary style="font-weight: bold; color: #1e293b; font-size: 16px;">الباب الأول: دوائر التيار المتردد ثلاثي الأوجه (3-Phase)</summary>
+          <div style="margin-top: 10px; padding-top: 10px; border-top: 1px solid #f1f5f9; color: #334155; line-height: 1.8; font-size: 15px;">
+            <p><strong>1. طرق التوصيل:</strong></p>
+            <ul>
+              <li><strong>توصيل النجمة (Star):</strong> يتساوى تيار الخط مع تيار الوجه (IL = Iph)، بينما جهد الخط يساوي جذر 3 في جهد الوجه (VL = √3 × Vph = 380V).</li>
+              <li><strong>توصيل الدلتا (Delta):</strong> يتساوى جهد الخط مع جهد الوجه (VL = Vph)، وتيار الخط (IL = √3 × Iph).</li>
+            </ul>
+            <p><strong>2. القدرة الكهربائية:</strong> P = √3 × VL × IL × Cos(φ)، ويتم تحسين معامل القدرة (Cos φ) باستخدام مكثفات التوازي لتقليل الفقد في الشبكة.</p>
+          </div>
+        </details>
+
+        <details style="background: #fff; border: 1px solid #e2e8f0; border-radius: 8px; padding: 12px; margin-bottom: 12px; cursor: pointer;">
+          <summary style="font-weight: bold; color: #1e293b; font-size: 16px;">الباب الثاني: لوحات التوزيع وحسابات الحماية</summary>
+          <div style="margin-top: 10px; padding-top: 10px; border-top: 1px solid #f1f5f9; color: #334155; line-height: 1.8; font-size: 15px;">
+            <p><strong>مكونات اللوحات:</strong> اللوحة الرئيسية (MDB)، اللوحة الفرعية (SMDB)، ولوحة التوزيع النهائية (DB).</p>
+            <p><strong>اختيار القاطع المناسب:</strong> يُحسب تيار الحمل (Ib)، ثم يُختار القاطع (In) بحيث يكون أكبر من تيار الحمل وأقل من أقصى تيار يتحمله الكابل (Iz): <code>Ib ≤ In ≤ Iz</code>.</p>
+          </div>
+        </details>
+
+        <details style="background: #fff; border: 1px solid #e2e8f0; border-radius: 8px; padding: 12px; margin-bottom: 12px; cursor: pointer;">
+          <summary style="font-weight: bold; color: #1e293b; font-size: 16px;">الباب الثالث: التحكم الآلي الكلاسيكي (Classic Control)</summary>
+          <div style="margin-top: 10px; padding-top: 10px; border-top: 1px solid #f1f5f9; color: #334155; line-height: 1.8; font-size: 15px;">
+            <ul>
+              <li><strong>الكونتاكتور (Contactor):</strong> مفتاح كهرومغناطيسي يتكون من نقاط رئيسية (L1, L2, L3) لدائرة القوى، ونقاط مساعدة (NO / NC) لدائرة التحكم.</li>
+              <li><strong>الأوفرلود (Overload):</strong> يحمي المحرك من زيادة التيار المستمرة (الحمل الزائد) عن طريق تمدد شرائح ثنائية المعدن وفصل نقطة التحكم (95-96).</li>
+              <li><strong>التايمر (Timer):</strong> مؤقت زمني (On-Delay أو Off-Delay) لتأخير تشغيل أو فصل الدوائر تلقائياً.</li>
+            </ul>
+          </div>
+        </details>
+
+        <details style="background: #fff; border: 1px solid #e2e8f0; border-radius: 8px; padding: 12px; cursor: pointer;">
+          <summary style="font-weight: bold; color: #1e293b; font-size: 16px;">الباب الرابع: الآلات الكهربائية وأنظمة التأريض</summary>
+          <div style="margin-top: 10px; padding-top: 10px; border-top: 1px solid #f1f5f9; color: #334155; line-height: 1.8; font-size: 15px;">
+            <p><strong>المحركات الحثية:</strong> تعتمد على المجال المغناطيسي الدوار في العضو الثابت (Stator) لتوليد تيار بالحث في العضو الدوار (Rotor).</p>
+            <p><strong>أنظمة التأريض (TN-S / TT):</strong> ربط الأجسام المعدنية للأجهزة بالأرض عبر أقطاب نحاسية لتفريغ أي شحنة تسرب وحماية الإنسان من الصعق الكهربائي.</p>
+          </div>
+        </details>
+      </div>
+
+      <!-- الجانب العملي - الصف الثاني -->
+      <div style="background: #f8fafc; border: 1px solid #cbd5e1; border-top: 5px solid #10b981; border-radius: 12px; padding: 20px;">
+        <h3 style="color: #059669; font-size: 22px; margin-bottom: 15px;">🛠️ الجانب العملي (اضغط للخطوات)</h3>
+        
+        <details style="background: #fff; border: 1px solid #e2e8f0; border-radius: 8px; padding: 12px; margin-bottom: 12px; cursor: pointer;">
+          <summary style="font-weight: bold; color: #1e293b; font-size: 16px;">تمرين 1: تنفيذ دائرة تشغيل وعكس حركة محرك 3 فاز</summary>
+          <div style="margin-top: 10px; padding-top: 10px; border-top: 1px solid #f1f5f9; color: #334155; line-height: 1.8; font-size: 15px;">
+            <p><strong>الأدوات:</strong> 2 كونتاكتور (K1, K2)، أوفرلود، ضاغط إيقاف (OFF)، 2 ضاغط تشغيل (ON1, ON2).</p>
+            <p><strong>الخطوات العملية:</strong></p>
+            <ol>
+              <li>في دائرة القوى: يتم عكس فازتين (مثل L1 مع L3) في الكونتاكتور الثاني K2 لعكس اتجاه الدوران.</li>
+              <li>في دائرة التحكم: يجب عمل <strong>قفل كهربي (Electrical Interlock)</strong> بتوصيل نقطة مغلقة (NC) من K1 في طريق ملف K2 والعكس، لمنع حدوث قصر (Short Circuit) عند الضغط على الزرين معاً.</li>
+            </ol>
+          </div>
+        </details>
+
+        <details style="background: #fff; border: 1px solid #e2e8f0; border-radius: 8px; padding: 12px; margin-bottom: 12px; cursor: pointer;">
+          <summary style="font-weight: bold; color: #1e293b; font-size: 16px;">تمرين 2: توصيل دائرة بدء الحركة (ستار / دلتا)</summary>
+          <div style="margin-top: 10px; padding-top: 10px; border-top: 1px solid #f1f5f9; color: #334155; line-height: 1.8; font-size: 15px;">
+            <p><strong>الهدف:</strong> تقليل تيار البدء العالي للمحركات الكبيرة (أكبر من 7.5 حصان) إلى الثلث.</p>
+            <p><strong>التنفيذ:</strong> يُستخدم 3 كونتاكتورات (رئيسي K1، دلتا K2، ستار K3) وتايمر. يبدأ المحرك بتوصيل (K1 + K3) لمدة 5-10 ثوانٍ، ثم يفصل التايمر K3 ويُشغّل K2 ليستمر المحرك بقدرته الكاملة.</p>
+          </div>
+        </details>
+
+        <details style="background: #fff; border: 1px solid #e2e8f0; border-radius: 8px; padding: 12px; cursor: pointer;">
+          <summary style="font-weight: bold; color: #1e293b; font-size: 16px;">تمرين 3: القياسات والاختبارات الميدانية (Megger & Earth)</summary>
+          <div style="margin-top: 10px; padding-top: 10px; border-top: 1px solid #f1f5f9; color: #334155; line-height: 1.8; font-size: 15px;">
+            <p><strong>اختبار العزل (Megger):</strong> فصل التغذية تماماً، وضبط الجهاز على جهد 500V أو 1000V، والقياس بين الفازات وبعضها وبين الفازات والأرضي (يجب ألا تقل القراءة عن 1 ميجا أوم).</p>
+            <p><strong>قياس الأرضي:</strong> غرس أوتاد القياس على مسافات 10م و 20م والتأكد أن مقاومة بئر الأرضي أقل من 2 أوم.</p>
+          </div>
+        </details>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ==================== الصف الثالث الثانوي ==================== -->
+  <div id="sec3" class="grade-panel" style="display: none;">
+    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 25px;">
+      
+      <!-- الجانب النظري - الصف الثالث -->
+      <div style="background: #f8fafc; border: 1px solid #cbd5e1; border-top: 5px solid #0284c7; border-radius: 12px; padding: 20px;">
+        <h3 style="color: #0284c7; font-size: 22px; margin-bottom: 15px;">📘 الجانب النظري (اضغط للشرح)</h3>
+        
+        <details style="background: #fff; border: 1px solid #e2e8f0; border-radius: 8px; padding: 12px; margin-bottom: 12px; cursor: pointer;">
+          <summary style="font-weight: bold; color: #1e293b; font-size: 16px;">الباب الأول: المتحكمات المنطقية القابلة للبرمجة (PLC)</summary>
+          <div style="margin-top: 10px; padding-top: 10px; border-top: 1px solid #f1f5f9; color: #334155; line-height: 1.8; font-size: 15px;">
+            <p><strong>بنية الـ PLC:</strong> وحدة المعالجة المركزية (CPU)، وحدة الإدخال (Inputs: I0.0, I0.1) لاستقبال إشارات الحساسات والضواغط، ووحدة الإخراج (Outputs: Q0.0, Q0.1) لتشغيل الكونتاكتورات والصمامات.</p>
+            <p><strong>البرمجة:</strong> استخدام لغة المخطط السلمي (Ladder Diagram) وبوابات المنطق (AND, OR, NOT) والعدادات والمؤقتات البرمجية.</p>
+          </div>
+        </details>
+
+        <details style="background: #fff; border: 1px solid #e2e8f0; border-radius: 8px; padding: 12px; margin-bottom: 12px; cursor: pointer;">
+          <summary style="font-weight: bold; color: #1e293b; font-size: 16px;">الباب الثاني: مغيرات السرعة (VFD / Inverters)</summary>
 <!-- ==================== منهج الصف الثاني والثالث الثانوي ==================== --><!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
