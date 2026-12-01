@@ -1,3 +1,106 @@
+<!-- ==================== منهج الصف الثاني والثالث الثانوي ==================== -->
+<section id="curriculum-grade2-3" dir="rtl" style="max-width: 1100px; margin: 40px auto; padding: 20px; font-family: 'Cairo', Tahoma, sans-serif;">
+  
+  <div style="text-align: center; margin-bottom: 30px;">
+    <h2 style="font-size: 28px; color: #1e293b; margin-bottom: 10px;">مناهج الصف الثاني والثالث الثانوي</h2>
+    <p style="color: #64748b; font-size: 16px;">تخصص أنظمة الكهرباء المتكاملة — التكامل بين الدراسة النظرية والتطبيق العملي الميداني</p>
+  </div>
+
+  <!-- أزرار التبديل بين الصف الثاني والثالث -->
+  <div style="display: flex; justify-content: center; gap: 15px; margin-bottom: 30px; flex-wrap: wrap;">
+    <button onclick="switchGradeTab('sec2')" id="tab-sec2" style="padding: 12px 28px; border-radius: 8px; border: none; background: #0284c7; color: #fff; font-weight: bold; font-size: 16px; cursor: pointer; transition: 0.3s;">
+      الصف الثاني الثانوي
+    </button>
+    <button onclick="switchGradeTab('sec3')" id="tab-sec3" style="padding: 12px 28px; border-radius: 8px; border: 2px solid #0284c7; background: transparent; color: #0284c7; font-weight: bold; font-size: 16px; cursor: pointer; transition: 0.3s;">
+      الصف الثالث الثانوي
+    </button>
+  </div>
+
+  <!-- ==================== محتوى الصف الثاني الثانوي ==================== -->
+  <div id="sec2" class="grade-panel" style="display: block;">
+    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 25px;">
+      
+      <!-- الجانب النظري - الصف الثاني -->
+      <div style="background: #ffffff; border: 1px solid #e2e8f0; border-top: 5px solid #0284c7; border-radius: 12px; padding: 25px; box-shadow: 0 4px 6px rgba(0,0,0,0.05);">
+        <h3 style="color: #0284c7; font-size: 22px; margin-bottom: 15px;">📘 الجانب النظري (الأسس الهندسية)</h3>
+        <ul style="line-height: 1.9; color: #334155; padding-right: 20px;">
+          <li><strong>الباب الأول — دوائر التيار المتردد (AC):</strong> أنظمة التغذية أحادية وثلاثية الأوجه (3-Phase)، حسابات القدرة الفعالة وغير الفعالة، وطرق تحسين معامل القدرة.</li>
+          <li><strong>الباب الثاني — لوحات التوزيع والحماية:</strong> مكونات لوحات التوزيع الرئيسية والفرعية (MDB / SMDB / DB)، وحسابات اختيار القواطع والكابلات المناسبة للأحمال.</li>
+          <li><strong>الباب الثالث — التحكم الآلي الكلاسيكي (Classic Control):</strong> نظرية عمل الكونتاكتور، قاطع الحماية الحراري (Overload)، الريلاي، والمؤقتات الزمنية (Timers).</li>
+          <li><strong>الباب الرابع — الآلات الكهربائية والمحولات:</strong> تركيب ونظرية عمل المحركات الحثية (1 فاز و 3 فاز) والمحولات الكهربائية وطرق تبريدها وحمايتها.</li>
+          <li><strong>الباب الخامس — أنظمة التأريض والحماية:</strong> أسس تصميم شبكات التأريض (Earthing Systems) ومانعات الصواعق لحماية الأفراد والمعدات.</li>
+        </ul>
+      </div>
+
+      <!-- الجانب العملي - الصف الثاني -->
+      <div style="background: #ffffff; border: 1px solid #e2e8f0; border-top: 5px solid #10b981; border-radius: 12px; padding: 25px; box-shadow: 0 4px 6px rgba(0,0,0,0.05);">
+        <h3 style="color: #059669; font-size: 22px; margin-bottom: 15px;">🛠️ الجانب العملي (التطبيقات والورش)</h3>
+        <ul style="line-height: 1.9; color: #334155; padding-right: 20px;">
+          <li><strong>تجميع لوحات التوزيع:</strong> تركيب وتوصيل القواطع الأوتوماتيكية وقواطع التسرب الأرضي (RCD / ELCB) وتوزيع الأحمال بتوازن.</li>
+          <li><strong>تنفيذ دوائر التحكم الآلي:</strong> توصيل واختبار دوائر تشغيل محرك 3 فاز، عكس حركة محرك، ودائرة بدء الحركة (ستار / دلتا Star-Delta).</li>
+          <li><strong>التمديدات الصناعية والتجارية:</strong> تركيب حوامل الكابلات (Cable Trays) وسحب الكابلات الصاعدة والفرعية للمباني والمنشآت.</li>
+          <li><strong>القياسات والاختبارات الفنية:</strong> قياس مقاومة الأرضي بجهاز (Earth Tester) واختبار عزل الكابلات بجهاز الميجر (Megger).</li>
+          <li><strong>المخططات التنفيذية والسلامة:</strong> قراءة الرسومات الهندسية (Shop Drawings) وتطبيق معايير السلامة والصحة المهنية (OSHA).</li>
+        </ul>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ==================== محتوى الصف الثالث الثانوي ==================== -->
+  <div id="sec3" class="grade-panel" style="display: none;">
+    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 25px;">
+      
+      <!-- الجانب النظري - الصف الثالث -->
+      <div style="background: #ffffff; border: 1px solid #e2e8f0; border-top: 5px solid #0284c7; border-radius: 12px; padding: 25px; box-shadow: 0 4px 6px rgba(0,0,0,0.05);">
+        <h3 style="color: #0284c7; font-size: 22px; margin-bottom: 15px;">📘 الجانب النظري (التقنيات المتقدمة)</h3>
+        <ul style="line-height: 1.9; color: #334155; padding-right: 20px;">
+          <li><strong>الباب الأول — المتحكمات المنطقية (PLC):</strong> مكونات وحدة PLC، وحدات الإدخال والإخراج الرقمية والتماثلية، ولغة البرمجة السلمية (Ladder Diagram).</li>
+          <li><strong>الباب الثاني — مغيرات السرعة (VFD / Inverters):</strong> نظرية التحكم في سرعة وعزم المحركات ثلاثية الأوجه وتوفير الطاقة.</li>
+          <li><strong>الباب الثالث — أنظمة التيار الخفيف (Light Current):</strong> أنظمة إنذار الحريق (معنون وتقليدي)، كاميرات المراقبة (CCTV)، وأنظمة التحكم في الدخول.</li>
+          <li><strong>الباب الرابع — إدارة المباني الذكية (BMS):</strong> مفاهيم أتمتة المباني الحديثة والتحكم المركزي في الإضاءة والتكييف والمضخات.</li>
+          <li><strong>الباب الخامس — الطاقة الشمسية والصيانة:</strong> مكونات أنظمة الطاقة الشمسية الكهروضوئية (PV) واستراتيجيات الصيانة الوقائية واكتشاف الأعطال.</li>
+        </ul>
+      </div>
+
+      <!-- الجانب العملي - الصف الثالث -->
+      <div style="background: #ffffff; border: 1px solid #e2e8f0; border-top: 5px solid #10b981; border-radius: 12px; padding: 25px; box-shadow: 0 4px 6px rgba(0,0,0,0.05);">
+        <h3 style="color: #059669; font-size: 22px; margin-bottom: 15px;">🛠️ الجانب العملي (التدريب الميداني والمشروعات)</h3>
+        <ul style="line-height: 1.9; color: #334155; padding-right: 20px;">
+          <li><strong>برمجة وتوصيل PLC:</strong> كتابة برامج التحكم وتوصيل الحساسات والمشغلات لمحاكاة خطوط الإنتاج والمضخات والمصاعد.</li>
+          <li><strong>ضبط وتشغيل Inverters:</strong> برمجة معاملات (Parameters) مغير السرعة وتوصيله بالمحركات الصناعية.</li>
+          <li><strong>تركيب أنظمة التيار الخفيف:</strong> تمديد وربط حساسات الدخان وكواسر الحريق بلوحة التحكم الرئيسية، وضبط كاميرات المراقبة.</li>
+          <li><strong>تطبيقات الطاقة المتجددة:</strong> توصيل الألواح الشمسية ومنظم الشحن والإنفرتر وقياس كفاءة الجهد والتيار الناتج.</li>
+          <li><strong>مشروع التخرج التطبيقي:</strong> تصميم وتنفيذ لوحة تحكم أو نظام كهربائي متكامل يحاكي مشروعات الشريك الصناعي.</li>
+        </ul>
+      </div>
+
+    </div>
+  </div>
+
+</section>
+
+<script>
+  function switchGradeTab(gradeId) {
+    document.querySelectorAll('.grade-panel').forEach(panel => panel.style.display = 'none');
+    document.getElementById(gradeId).style.display = 'block';
+
+    const btn2 = document.getElementById('tab-sec2');
+    const btn3 = document.getElementById('tab-sec3');
+
+    if (gradeId === 'sec2') {
+      btn2.style.background = '#0284c7';
+      btn2.style.color = '#fff';
+      btn3.style.background = 'transparent';
+      btn3.style.color = '#0284c7';
+    } else {
+      btn3.style.background = '#0284c7';
+      btn3.style.color = '#fff';
+      btn2.style.background = 'transparent';
+      btn2.style.color = '#0284c7';
+    }
+  }
+</script>
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
