@@ -8,19 +8,6 @@
     <link href="https://googleapis.com" rel="stylesheet">
     <link rel="stylesheet" href="https://cloudflare.com">
     <link rel="stylesheet" href="style.css">
-    <style>
-        /* تنسيقات إضافية متناسقة مع style.css لعرض الصفين الثاني والثالث */
-        .grades-filter { display: flex; justify-content: center; gap: 12px; margin-bottom: 30px; flex-wrap: wrap; }
-        .grade-filter-btn {
-            padding: 10px 24px; border: 2px solid var(--primary); background: white; color: var(--primary);
-            border-radius: 30px; font-family: var(--font-heading); font-weight: 700; cursor: pointer; transition: var(--transition);
-        }
-        .grade-filter-btn.active, .grade-filter-btn:hover { background: var(--primary); color: white; }
-        .extra-lesson-card { background: white; border-radius: var(--radius); overflow: hidden; box-shadow: var(--shadow); border: 1px solid #eee; transition: var(--transition); }
-        .extra-lesson-card:hover { transform: translateY(-5px); box-shadow: var(--shadow-hover); }
-        .extra-badge { display: inline-block; background: var(--secondary); color: var(--primary-dark); padding: 4px 12px; border-radius: 15px; font-size: 0.8rem; font-weight: 800; margin-bottom: 10px; }
-        .extra-badge.g3 { background: var(--secondary-dark); color: white; }
-    </style>
 </head>
 <body>
 
@@ -37,8 +24,7 @@
             <nav>
                 <ul class="nav-links">
                     <li><a href="#dedication">إهداء</a></li>
-                    <li><a href="#curriculum">منهج الصف الأول</a></li>
-                    <li><a href="#grades-2-3">الثاني والثالث الثانوي</a></li>
+                    <li><a href="#curriculum">المنهج</a></li>
                     <li><a href="#quick-ref">مرجع سريع</a></li>
                     <li><a href="#about">عن المدرسة</a></li>
                 </ul>
@@ -57,10 +43,10 @@
                 <div class="hero-badge"><i class="fa-solid fa-graduation-cap"></i> أنظمة الكهرباء المتكاملة</div>
                 <h1>مرحباً بكم في <span>قسم الكهرباء</span></h1>
                 <p class="hero-school" id="hero-school-name">مدرسة الإمام محمد متولي الشعراوي للتكنولوجيا التطبيقية</p>
-                <p>المنصة التعليمية الرقمية الشاملة لطلاب الصف الأول والثاني والثالث الثانوي. مناهج تفصيلية، رسومات توضيحية، وشروحات تفاعلية للتأسيسات الكهربائية والتحكم الآلي.</p>
+                <p>المنصة التعليمية الرقمية الشاملة لطلاب الصف الأول والثاني والثالث الثانوي. مناهج تفصيلية، رسومات توضيحية، وشروحات تفاعلية لكل ما يخص التأسيسات الكهربائية والتحكم الآلي.</p>
                 <div class="hero-actions">
-                    <a href="#curriculum" class="btn btn-primary"><i class="fa-solid fa-book-open"></i> منهج الصف الأول</a>
-                    <a href="#grades-2-3" class="btn btn-secondary"><i class="fa-solid fa-images"></i> شروحات الثاني والثالث</a>
+                    <a href="#curriculum" class="btn btn-primary"><i class="fa-solid fa-book-open"></i> استعرض المنهج</a>
+                    <a href="#dedication" class="btn btn-outline"><i class="fa-solid fa-heart"></i> الإهداء</a>
                 </div>
             </div>
             <div class="hero-image">
@@ -118,39 +104,67 @@
         </div>
     </section>
 
-    <!-- ========== Curriculum (الصف الأول - يعمل تلقائياً من data.js و app.js) ========== -->
+    <!-- ========== Curriculum ========== -->
     <section id="curriculum" class="section bg-light">
         <div class="container">
             <div class="section-header">
-                <h2><i class="fa-solid fa-book"></i> المنهج الدراسي التفصيلي (الصف الأول الثانوي)</h2>
-                <p>تخصص أنظمة الكهرباء المتكاملة — الأبواب والفصول والرسومات التوضيحية</p>
+                <h2><i class="fa-solid fa-book"></i> المنهج الدراسي التفصيلي</h2>
+                <p>تخصص أنظمة الكهرباء المتكاملة — الصف الأول والثاني والثالث الثانوي (الأبواب والفصول)</p>
             </div>
             <div id="curriculum-container" class="curriculum-container">
-                <!-- Rendered dynamically by app.js from data.js -->
+                <!-- Rendered dynamically by app.js -->
             </div>
         </div>
     </section>
 
-    <!-- ========== شروحات ومناهج الصف الثاني والثالث الثانوي ========== -->
-    <section id="grades-2-3" class="section">
+    <!-- ========== Quick Reference Cards ========== -->
+    <section id="quick-ref" class="section">
         <div class="container">
             <div class="section-header">
-                <h2><i class="fa-solid fa-photo-film"></i> شروحات ومناهج الصف الثاني والثالث الثانوي</h2>
-                <p>دوائر التحكم الآلي، الآلات الكهربائية، والبرمجة الصناعية بالرسومات التوضيحية</p>
+                <h2><i class="fa-solid fa-clipboard-list"></i> مرجع سريع</h2>
+                <p>أهم المعلومات والمفاهيم الكهربائية في ملخصات بصرية سريعة</p>
             </div>
-
-            <div class="grades-filter">
-                <button type="button" class="grade-filter-btn active" onclick="filterExtraGrades('all', this)">جميع الشروحات</button>
-                <button type="button" class="grade-filter-btn" onclick="filterExtraGrades('sec2', this)">منهج الصف الثاني الثانوي</button>
-                <button type="button" class="grade-filter-btn" onclick="filterExtraGrades('sec3', this)">منهج الصف الثالث الثانوي</button>
+            <div class="grid grid-3 cards">
+                <div class="card">
+                    <div class="card-icon"><i class="fa-solid fa-diagram-project"></i></div>
+                    <h3>التوصيل على التوالي</h3>
+                    <p>مسار واحد — التيار ثابت — الجهد يتجزأ</p>
+                    <div class="formula-box compact">Rt = R1 + R2 + R3</div>
+                </div>
+                <div class="card">
+                    <div class="card-icon"><i class="fa-solid fa-bars"></i></div>
+                    <h3>التوصيل على التوازي</h3>
+                    <p>مسارات متعددة — الجهد ثابت — التيار يتجزأ</p>
+                    <div class="formula-box compact">1/Rt = 1/R1 + 1/R2</div>
+                </div>
+                <div class="card">
+                    <div class="card-icon"><i class="fa-solid fa-bolt"></i></div>
+                    <h3>قانون أوم</h3>
+                    <p>العلاقة بين الجهد والتيار والمقاومة</p>
+                    <div class="formula-box compact">V = I × R</div>
+                </div>
             </div>
+        </div>
+    </section>
 
-            <div class="grid cards">
-                <!-- الصف الثاني 1 -->
-                <div class="extra-lesson-card sec2">
-                    <div class="diagram-box" style="margin:0; border:none; border-bottom:2px solid #eee; border-radius:0;">
-                        <svg viewBox="0 0 360 150" class="circuit-svg">
-                            <rect x="40" y="30" width="90" height="70" rx="8" fill="#e3f2fd" stroke="#023e8a" stroke-width="2"/>
-                            <text x="85" y="60" text-anchor="middle" font-size="13" fill="#023e8a" font-weight="bold">KM1 (يمين)</text>
-                            <text x="85" y="80" text-anchor="middle" font-size="10" fill="#555">L1 - L2 - L3</text>
-                            <rect x="230" y="30" width="90" height="70" rx="8" fill="#fff3e0" stroke="#e65100" stroke-width="2"/>
+    <!-- ========== About School ========== -->
+    <section id="about" class="section bg-light">
+        <div class="container">
+            <div class="section-header">
+                <h2><i class="fa-solid fa-school"></i> عن المدرسة</h2>
+                <p>مدرسة تكنولوجيا تطبيقية رائدة بالشراكة مع مجموعة طلعت مصطفى</p>
+            </div>
+            <div class="about-content">
+                <div class="about-info">
+                    <h3>مدرسة الإمام محمد متولي الشعراوي للتكنولوجيا التطبيقية</h3>
+                    <p>تقع في مدينة القاهرة الجديدة (التجمع الثالث) بجوار قسم القطامية. تأسست عام 2020/2021 بالشراكة بين وزارة التربية والتعليم والتعليم الفني، ومجموعة شركات طلعت مصطفى، وأكاديمية ناس.</p>
+                    <div class="about-features">
+                        <div class="about-feature"><i class="fa-solid fa-certificate"></i> شهادة مصرية مطابقة للمعايير الدولية</div>
+                        <div class="about-feature"><i class="fa-solid fa-industry"></i> تدريب عملي في شركات الشريك الصناعي</div>
+                        <div class="about-feature"><i class="fa-solid fa-briefcase"></i> فرص تعيين بعد التخرج</div>
+                        <div class="about-feature"><i class="fa-solid fa-bus"></i> زي مدرسي ووسائل نقل مجانية</div>
+                    </div>
+                    <h4 style="margin-top:25px;">التخصصات المتاحة:</h4>
+                    <div class="specializations">
+                        <span class="spec-tag active"><i class="fa-solid fa-bolt"></i> أنظمة الكهرباء المتكاملة</span>
+                        <span class="spec-tag"><i class="fa-solid fa-snowflake"></i> التبريد والتكييف</span>
