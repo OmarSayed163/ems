@@ -4,14 +4,89 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>قسم الكهرباء | مدرسة الإمام محمد متولي الشعراوي للتكنولوجيا التطبيقية</title>
-    <meta name="description" content="المنصة التعليمية الرقمية لقسم أنظمة الكهرباء المتكاملة - مدرسة الإمام محمد متولي الشعراوي للتكنولوجيا التطبيقية. مناهج تفصيلية ورسومات توضيحية وأدوات تفاعلية.">
+    <meta name="description" content="المنصة التعليمية الرقمية لقسم أنظمة الكهرباء المتكاملة - مدرسة الإمام محمد متولي الشعراوي للتكنولوجيا التطبيقية. مناهج الصف الأول والثاني والثالث وشروحات مصورة.">
     <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <link rel="stylesheet" href="style.css">
+    <style>
+        /* تنسيقات إضافية لدعم تبويبات الصفوف والشروحات المصورة */
+        .grade-tabs {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin-bottom: 30px;
+            flex-wrap: wrap;
+        }
+        .tab-btn {
+            padding: 12px 25px;
+            border: 2px solid #0077b6;
+            background: #fff;
+            color: #0077b6;
+            border-radius: 50px;
+            font-family: 'Cairo', sans-serif;
+            font-weight: 700;
+            font-size: 16px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        .tab-btn.active, .tab-btn:hover {
+            background: #0077b6;
+            color: #fff;
+            box-shadow: 0 4px 12px rgba(0, 119, 182, 0.3);
+        }
+        .grade-content { display: none; animation: fadeIn 0.4s ease; }
+        .grade-content.active { display: block; }
+        
+        /* كروت الشروحات المصورة */
+        .visual-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 25px;
+            margin-top: 20px;
+        }
+        .visual-card {
+            background: #fff;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+            border: 1px solid #eee;
+            transition: transform 0.3s ease;
+        }
+        .visual-card:hover { transform: translateY(-5px); }
+        .visual-img-wrapper {
+            position: relative;
+            height: 200px;
+            background: #f0f4f8;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+        }
+        .visual-img-wrapper img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        .grade-badge {
+            position: absolute;
+            top: 12px;
+            right: 12px;
+            background: #ffb703;
+            color: #000;
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 800;
+        }
+        .visual-body { padding: 20px; }
+        .visual-body h3 { margin: 0 0 10px; color: #023e8a; font-size: 18px; }
+        .visual-body p { font-size: 14px; color: #555; line-height: 1.6; margin-bottom: 15px; }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+    </style>
 </head>
 <body>
 
-    <!-- ========== Navbar ========== -->
+    <!-- ========== 1. القائمة العلوية (Navbar) ========== -->
     <header class="navbar">
         <div class="container">
             <a href="#" class="logo">
@@ -23,9 +98,10 @@
             </a>
             <nav>
                 <ul class="nav-links">
-                    <li><a href="#dedication">إهداء</a></li>
-                    <li><a href="#curriculum">المنهج</a></li>
-                    <li><a href="#about">عن المدرسة</a></li>
+                    <li><a href="#curriculum">المناهج الدراسية</a></li>
+                    <li><a href="#visual-lessons">الشروحات المصورة</a></li>
+                    <li><a href="#quick-ref">مرجع سريع</a></li>
+                    <li><a href="#dedication">إهداء وتقدير</a></li>
                 </ul>
             </nav>
             <button class="mobile-menu-btn" onclick="document.querySelector('.nav-links').classList.toggle('show')">
@@ -34,7 +110,7 @@
         </div>
     </header>
 
-    <!-- ========== Hero ========== -->
+    <!-- ========== 2. الواجهة الرئيسية (Hero) ========== -->
     <section class="hero">
         <div class="hero-bg-pattern"></div>
         <div class="container hero-content">
@@ -42,22 +118,20 @@
                 <div class="hero-badge"><i class="fa-solid fa-graduation-cap"></i> أنظمة الكهرباء المتكاملة</div>
                 <h1>مرحباً بكم في <span>قسم الكهرباء</span></h1>
                 <p class="hero-school" id="hero-school-name">مدرسة الإمام محمد متولي الشعراوي للتكنولوجيا التطبيقية</p>
-                <p>المنصة التعليمية الرقمية الشاملة لطلاب الصف الأول الثانوي. مناهج تفصيلية، رسومات توضيحية، وشروحات تفاعلية لكل ما يخص التأسيسات الكهربائية.</p>
+                <p>المنصة التعليمية الرقمية الشاملة لطلاب <strong>الصف الأول والثاني والثالث الثانوي</strong>. مناهج تفصيلية، دوائر كهربائية مصورة، وشروحات تفاعلية للتأسيسات والتحكم الآلي.</p>
                 <div class="hero-actions">
-                    <a href="#curriculum" class="btn btn-primary"><i class="fa-solid fa-book-open"></i> استعرض المنهج</a>
-                    <a href="#dedication" class="btn btn-outline"><i class="fa-solid fa-heart"></i> الإهداء</a>
+                    <a href="#curriculum" class="btn btn-primary"><i class="fa-solid fa-book-open"></i> المناهج الدراسية</a>
+                    <a href="#visual-lessons" class="btn btn-outline"><i class="fa-solid fa-images"></i> الشروحات المصورة</a>
                 </div>
             </div>
             <div class="hero-image">
                 <div class="glow-circle"></div>
                 <div class="hero-visual">
                     <svg viewBox="0 0 300 300" class="hero-svg">
-                        <!-- Animated circuit board -->
                         <circle cx="150" cy="150" r="120" fill="none" stroke="rgba(255,183,3,0.2)" stroke-width="2" stroke-dasharray="8,6"/>
                         <circle cx="150" cy="150" r="90" fill="none" stroke="rgba(255,183,3,0.15)" stroke-width="1.5" stroke-dasharray="5,5">
                             <animateTransform attributeName="transform" type="rotate" from="0 150 150" to="360 150 150" dur="30s" repeatCount="indefinite"/>
                         </circle>
-                        <!-- Lightning bolt -->
                         <path d="M165,60 L135,140 L160,140 L130,240 L175,150 L150,150 Z" fill="url(#boltGrad)" opacity="0.9">
                             <animate attributeName="opacity" values="0.9;0.5;0.9" dur="2s" repeatCount="indefinite"/>
                         </path>
@@ -67,7 +141,6 @@
                                 <stop offset="100%" stop-color="#fb8500"/>
                             </linearGradient>
                         </defs>
-                        <!-- Orbiting dots -->
                         <circle r="6" fill="#0077b6">
                             <animateMotion path="M150,30 A120,120 0 1,1 149.9,30" dur="8s" repeatCount="indefinite"/>
                         </circle>
@@ -80,313 +153,54 @@
         </div>
     </section>
 
-    <!-- ========== Dedication Section ========== -->
-    <section id="dedication" class="section dedication-section">
-        <div class="container">
-            <div class="section-header">
-                <h2><i class="fa-solid fa-heart"></i> إهداء وتقدير</h2>
-                <p>كلمة شكر وعرفان لمن كان لهم الفضل في إنجاح هذا العمل</p>
-            </div>
-            <div class="dedication-grid">
-                <div class="dedication-card principal-card">
-                    <div class="dedication-icon">
-                        <i class="fa-solid fa-building-columns"></i>
-                    </div>
-                    <h3 id="principal-name">الدكتور وائل حريز</h3>
-                    <span class="dedication-role" id="principal-title">المدير الأكاديمي</span>
-                    <p>تقديراً لجهودكم المتواصلة في الارتقاء بالمنظومة التعليمية وتطوير الكوادر الفنية المتميزة، ودعمكم الدائم لقسم الكهرباء.</p>
-                    <div class="dedication-stars">
-                        <i class="fa-solid fa-star"></i>
-                        <i class="fa-solid fa-star"></i>
-                        <i class="fa-solid fa-star"></i>
-                    </div>
-                </div>
-                <div class="dedication-card head-card">
-                    <div class="dedication-icon">
-                        <i class="fa-solid fa-bolt"></i>
-                    </div>
-                    <h3 id="dept-head-name">الأستاذ رجب عبدالجواد</h3>
-                    <span class="dedication-role" id="dept-head-title">رئيس قسم الكهرباء</span>
-                    <p>عرفاناً بعطائكم وإخلاصكم في تعليم أجيال من الفنيين المحترفين، ولإشرافكم المباشر على تطبيق المعايير المهنية في التأسيسات الكهربائية.</p>
-                    <div class="dedication-stars">
-                        <i class="fa-solid fa-star"></i>
-                        <i class="fa-solid fa-star"></i>
-                        <i class="fa-solid fa-star"></i>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- ========== Curriculum ========== -->
+    <!-- ========== 3. المناهج الدراسية (مقسمة حسب الصفوف) ========== -->
     <section id="curriculum" class="section bg-light">
         <div class="container">
             <div class="section-header">
-                <h2><i class="fa-solid fa-book"></i> المنهج الدراسي التفصيلي</h2>
-                <p>تخصص أنظمة الكهرباء المتكاملة — الصف الأول الثانوي (الأبواب والفصول)</p>
+                <h2><i class="fa-solid fa-book"></i> المناهج الدراسية التفصيلية</h2>
+                <p>اختر الصف الدراسي لاستعراض الوحدات والأبواب المقررة</p>
             </div>
-            <div id="curriculum-container" class="curriculum-container">
-                <!-- Rendered dynamically by app.js -->
-            </div>
-        </div>
-    </section>
 
-    <!-- ========== Quick Reference Cards (kept from original) ========== -->
-    <section id="quick-ref" class="section">
-        <div class="container">
-            <div class="section-header">
-                <h2><i class="fa-solid fa-clipboard-list"></i> مرجع سريع</h2>
-                <p>أهم المعلومات والمفاهيم الكهربائية في ملخصات بصرية سريعة</p>
+            <!-- أزرار التنقل بين الصفوف -->
+            <div class="grade-tabs">
+                <button class="tab-btn active" onclick="switchGrade('grade1', this)">الصف الأول الثانوي</button>
+                <button class="tab-btn" onclick="switchGrade('grade2', this)">الصف الثاني الثانوي</button>
+                <button class="tab-btn" onclick="switchGrade('grade3', this)">الصف الثالث الثانوي</button>
             </div>
-            <div class="grid grid-3 cards">
-                <div class="card">
-                    <div class="card-icon"><i class="fa-solid fa-diagram-project"></i></div>
-                    <h3>التوصيل على التوالي</h3>
-                    <p>مسار واحد — التيار ثابت — الجهد يتجزأ</p>
-                    <div class="formula-box compact">Rt = R1 + R2 + R3</div>
-                </div>
-                <div class="card">
-                    <div class="card-icon"><i class="fa-solid fa-bars"></i></div>
-                    <h3>التوصيل على التوازي</h3>
-                    <p>مسارات متعددة — الجهد ثابت — التيار يتجزأ</p>
-                    <div class="formula-box compact">1/Rt = 1/R1 + 1/R2</div>
-                </div>
-                <div class="card">
-                    <div class="card-icon"><i class="fa-solid fa-calculator"></i></div>
-                    <h3>قانون أوم</h3>
-                    <p>العلاقة بين الجهد والتيار والمقاومة</p>
-                    <div class="formula-box compact">V = I × R</div>
-                </div>
-            </div>
-        </div>
-    </section>
 
-    <!-- ========== About Section ========== -->
-    <section id="about" class="section bg-light">
-        <div class="container">
-            <div class="section-header">
-                <h2><i class="fa-solid fa-school"></i> عن المدرسة</h2>
-                <p>مدرسة تكنولوجيا تطبيقية رائدة بالشراكة مع مجموعة طلعت مصطفى</p>
-            </div>
-            <div class="about-content">
-                <div class="about-info">
-                    <h3>مدرسة الإمام محمد متولي الشعراوي للتكنولوجيا التطبيقية</h3>
-                    <p>تقع في مدينة القاهرة الجديدة (التجمع الثالث) بجوار قسم القطامية. تأسست عام 2020/2021 بالشراكة بين وزارة التربية والتعليم والتعليم الفني، ومجموعة شركات طلعت مصطفى، وأكاديمية ناس.</p>
-                    <div class="about-features">
-                        <div class="about-feature"><i class="fa-solid fa-award"></i> شهادة مصرية مطابقة للمعايير الدولية</div>
-                        <div class="about-feature"><i class="fa-solid fa-briefcase"></i> تدريب عملي في شركات الشريك الصناعي</div>
-                        <div class="about-feature"><i class="fa-solid fa-user-tie"></i> فرص تعيين بعد التخرج</div>
-                        <div class="about-feature"><i class="fa-solid fa-shirt"></i> زي مدرسي ووسائل نقل مجانية</div>
-                    </div>
-                    <h4 style="margin-top:20px;">التخصصات المتاحة:</h4>
-                    <div class="specializations">
-                        <span class="spec-tag active"><i class="fa-solid fa-bolt"></i> أنظمة الكهرباء المتكاملة</span>
-                        <span class="spec-tag"><i class="fa-solid fa-snowflake"></i> التبريد والتكييف</span>
-                        <span class="spec-tag"><i class="fa-solid fa-paint-roller"></i> تشطيبات ومعمارية</span>
-                        <span class="spec-tag"><i class="fa-solid fa-network-wired"></i> شبكات متخصصة</span>
-                    </div>
+            <!-- محتوى الصف الأول (مرتبط بملف app.js الأصلي لديك) -->
+            <div id="grade1" class="grade-content active">
+                <div id="curriculum-container" class="curriculum-container">
+                    <!-- يتم تحميل منهج الصف الأول تلقائياً من app.js -->
                 </div>
-                <div class="staff-cards">
-                    <div class="staff-card">
-                        <div class="staff-avatar"><i class="fa-solid fa-user-tie"></i></div>
-                        <h4 id="principal-name-2">الدكتور وائل حريز</h4>
-                        <p id="principal-title-2">المدير الأكاديمي</p>
+            </div>
+
+            <!-- محتوى الصف الثاني الثانوي -->
+            <div id="grade2" class="grade-content">
+                <div class="grid grid-3 cards">
+                    <div class="card">
+                        <div class="card-icon"><i class="fa-solid fa-plug-circle-bolt"></i></div>
+                        <h3>التركيبات الكهربائية المتقدمة</h3>
+                        <p>تمديدات المنشآت التجارية والصناعية، حساب مقاطع الكابلات، ولوحات التوزيع الفرعية.</p>
                     </div>
-                    <div class="staff-card highlight">
-                        <div class="staff-avatar"><i class="fa-solid fa-chalkboard-user"></i></div>
-                        <h4 id="dept-head-name-2">الأستاذ رجب عبدالجواد</h4>
-                        <p id="dept-head-title-2">رئيس قسم الكهرباء</p>
+                    <div class="card">
+                        <div class="card-icon"><i class="fa-solid fa-gears"></i></div>
+                        <h3>الآلات الكهربائية والمحولات</h3>
+                        <p>نظرية عمل المحولات أحادية وثلاثية الأوجه، والمحركات الحثية وطرق بدء حركتها.</p>
+                    </div>
+                    <div class="card">
+                        <div class="card-icon"><i class="fa-solid fa-sliders"></i></div>
+                        <h3>أساسيات التحكم الآلي (Classic Control)</h3>
+                        <p>الكونتاكتورات، الريليهات، المؤقتات الزمنية (Timers)، ودوائر عكس الحركة.</p>
                     </div>
                 </div>
             </div>
-        </div>
-    </section>
 
-    <!-- ========== Footer ========== -->
-    <footer class="footer">
-        <div class="container">
-            <div class="footer-content">
-                <div class="footer-brand">
-                    <i class="fa-solid fa-bolt-lightning text-warning"></i>
-                    <h3>قسم الكهرباء — مدرسة الشعراوي التطبيقية</h3>
-                </div>
-                <p>منصة تعليمية رقمية لطلاب قسم أنظمة الكهرباء المتكاملة. صُممت لتبسيط المفاهيم الهندسية وتنمية المهارات المهنية العملية.</p>
-                <div class="socials">
-                    <a href="#"><i class="fa-brands fa-facebook"></i></a>
-                    <a href="#"><i class="fa-brands fa-youtube"></i></a>
-                    <a href="#"><i class="fa-brands fa-whatsapp"></i></a>
-                </div>
-            </div>
-            <div class="footer-bottom">
-                <span>&copy; 2026 جميع الحقوق محفوظة — مدرسة الإمام محمد متولي الشعراوي للتكنولوجيا التطبيقية</span>
-                <span class="powered-by">Powered by <strong id="dev-name">Omar Sayed Abdelkader</strong></span>
-            </div>
-        </div>
-    </footer>
-
-    <!-- Scripts -->
-    <script src="data.js"></script>
-    <script src="app.js"></script>
-<!-- ==================== منهج الصف الثاني والثالث الثانوي (النسخة الكاملة بالتصميم ا<!-- ==================== منهج الصف الثاني والثالث الثانوي (النسخة الكاملة والمفصلة) ==================== -->
-<section id="curriculum-grade2-3" dir="rtl" style="max-width: 1200px; margin: 40px auto; padding: 30px 20px; font-family: 'Cairo', Tahoma, sans-serif; background: #0f172a; color: #f8fafc; border-radius: 16px; border: 1px solid #1e293b;">
-  
-  <div style="text-align: center; margin-bottom: 40px;">
-    <span style="background: rgba(56, 189, 248, 0.15); color: #38bdf8; padding: 6px 18px; border-radius: 20px; font-size: 14px; font-weight: bold;">تخصص أنظمة الكهرباء المتكاملة — مدارس التكنولوجيا التطبيقية</span>
-    <h2 style="font-size: 30px; color: #ffffff; margin: 15px 0 10px;">المناهج الدراسية التفصيلية (الصف الثاني والثالث الثانوي)</h2>
-    <p style="color: #94a3b8; font-size: 16px;">شرح هندسي متكامل للجانب النظري والعملي مدعم بالمخططات التوضيحية والقوانين التطبيقية</p>
-  </div>
-
-  <!-- ========================================================================= -->
-  <!--                     القسم <!-- ==================== 1. منهج ومشاريع الصف الثاني الثانوي (شرح تفصيلي + صور) ==================== -->
-<section id="grade2-full" dir="rtl" style="max-width: 1150px; margin: 40px auto; padding: 25px; font-family: 'Cairo', Tahoma, sans-serif; background: #0f172a; color: #f8fafc; border-radius: 16px; border: 2px solid #0284c7;">
-  <h2 style="text-align: center; color: #38bdf8; font-size: 26px; margin-bottom: 8px;">⚡ الصف الثاني الثانوي — أنظمة الكهرباء المتكاملة</h2>
-  <p style="text-align: center; color: #94a3b8; font-size: 15px; margin-bottom: 25px;">اضغط على أي عنصر أو باب لعرض الشرح الهندسي التفصيلي الكامل</p>
-
-  <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(310px, 1fr)); gap: 20px;">
-    
-    <!-- الجانب النظري -->
-    <div style="background: #1e293b; padding: 18px; border-radius: 12px; border-top: 4px solid #38bdf8;">
-      <h3 style="color: #38bdf8; font-size: 19px; margin-bottom: 15px;">📘 الجانب النظري (اضغط للشرح التفصيلي)</h3>
-      
-      <details style="background: #0f172a; padding: 12px; border-radius: 8px; margin-bottom: 10px; border: 1px solid #334155;">
-        <summary style="font-weight: bold; color: #fff; cursor: pointer;">1. دوائر التيار المتردد (Star & Delta)</summary>
-        <p style="color: #cbd5e1; font-size: 14px; line-height: 1.8; margin-top: 10px;">
-          <strong>توصيل النجمة (Y):</strong> تجميع نهايات الملفات معاً؛ جهد الخط 380V وجهد الوجه 220V، وتيار الخط = تيار الوجه.<br>
-          <strong>توصيل الدلتا (Δ):</strong> نهاية كل ملف ببداية التالي؛ جهد الخط = جهد الوجه (380V)، وتيار الخط = √3 × تيار الوجه.<br>
-          <strong>تحسين معامل القدرة:</strong> إضافة مكثفات توازي لتقليل القدرة غير الفعالة (KVAR) وخفض التيار المسحوب.
-        </p>
-      </details>
-
-      <details style="background: #0f172a; padding: 12px; border-radius: 8px; margin-bottom: 10px; border: 1px solid #334155;">
-        <summary style="font-weight: bold; color: #fff; cursor: pointer;">2. لوحات التوزيع وحسابات القواطع والكابلات</summary>
-        <p style="color: #cbd5e1; font-size: 14px; line-height: 1.8; margin-top: 10px;">
-          <strong>تدرج اللوحات:</strong> اللوحة الرئيسية (MDB) ← الفرعية (SMDB) ← النهائية (DB).<br>
-          <strong>قاعدة الاختيار:</strong> <code>Ib ≤ In ≤ Iz</code> (تيار الحمل ≤ تيار القاطع ≤ تحمل الكابل).<br>
-          <strong>أنواع القواطع:</strong> MCB للأحمال الصغيرة، MCCB للأحمال الكبيرة، وقواطع RCD للحماية من الصعق الكهربائي.
-        </p>
-      </details>
-
-      <details style="background: #0f172a; padding: 12px; border-radius: 8px; border: 1px solid #334155;">
-        <summary style="font-weight: bold; color: #fff; cursor: pointer;">3. مكونات التحكم الآلي (Classic Control)</summary>
-        <p style="color: #cbd5e1; font-size: 14px; line-height: 1.8; margin-top: 10px;">
-          <strong>الكونتاكتور:</strong> نقاط رئيسية (L1, L2, L3) للقوى، ومساعدة (13-14 NO للتعويض، 21-22 NC للإنترلوك).<br>
-          <strong>الأوفرلود الحراري:</strong> يحمي المحرك من زيادة التيار المستمرة بفصل نقطة التحكم (95-96).<br>
-          <strong>المؤقتات الزمنية:</strong> مؤقت تأخير التشغيل (On-Delay) وتأخير الفصل (Off-Delay).
-        </p>
-      </details>
-    </div>
-
-    <!-- الجانب العملي -->
-    <div style="background: #1e293b; padding: 18px; border-radius: 12px; border-top: 4px solid #10b981;">
-      <h3 style="color: #10b981; font-size: 19px; margin-bottom: 15px;">🛠️ الجانب العملي (اضغط لخطوات التنفيذ)</h3>
-      
-      <details style="background: #0f172a; padding: 12px; border-radius: 8px; margin-bottom: 10px; border: 1px solid #334155;">
-        <summary style="font-weight: bold; color: #fff; cursor: pointer;">تمرين 1: تشغيل وعكس حركة محرك 3 فاز</summary>
-        <p style="color: #cbd5e1; font-size: 14px; line-height: 1.8; margin-top: 10px;">
-          <strong>دائرة القوى:</strong> عكس فازتين (L1 مع L3) في الكونتاكتور الثاني.<br>
-          <strong>دائرة التحكم:</strong> توصيل قفل كهربي (Electrical Interlock) بأخذ نقطة مغلقة NC من كل كونتاكتور في طريق ملف الآخر لمنع حدوث قصر.
-        </p>
-      </details>
-
-      <details style="background: #0f172a; padding: 12px; border-radius: 8px; margin-bottom: 10px; border: 1px solid #334155;">
-        <summary style="font-weight: bold; color: #fff; cursor: pointer;">تمرين 2: دائرة بدء الحركة (ستار / دلتا)</summary>
-        <p style="color: #cbd5e1; font-size: 14px; line-height: 1.8; margin-top: 10px;">
-          توصيل 3 كونتاكتورات (رئيسي K1، دلتا K2، ستار K3) مع تايمر زمني؛ يبدأ المحرك ستار (K1+K3) لخفض تيار البدء للثلث، ثم ينتقل لدلتا (K1+K2) بعد 7 ثوانٍ.
-        </p>
-      </details>
-
-      <details style="background: #0f172a; padding: 12px; border-radius: 8px; border: 1px solid #334155;">
-        <summary style="font-weight: bold; color: #fff; cursor: pointer;">تمرين 3: اختبارات العزل (Megger) والأرضي</summary>
-        <p style="color: #cbd5e1; font-size: 14px; line-height: 1.8; margin-top: 10px;">
-          <strong>جهاز الميجر:</strong> فحص عزل الكابلات بجهد 500V/1000V (المقبول ≥ 1 ميجا أوم).<br>
-          <strong>جهاز الأرضي:</strong> قياس مقاومة بئر الأرضي بالأوتاد (المقبول أقل من 2 أوم).
-        </p>
-      </details>
-    </div>
-
-    <!-- صور مشاريع وابتكارات الصف الثاني -->
-    <div style="background: #1e293b; padding: 18px; border-radius: 12px; border-top: 4px solid #f59e0b;">
-      <h3 style="color: #fbbf24; font-size: 19px; margin-bottom: 15px;">💡 مشاريع وابتكارات الصف الثاني</h3>
-      <img src="https://unsplash.com" alt="لوحات التحكم الكهربائي" style="width: 100%; height: 150px; object-fit: cover; border-radius: 8px; margin-bottom: 12px; border: 1px solid #475569;">
-      <ul style="color: #cbd5e1; font-size: 14px; line-height: 1.8; padding-right: 18px;">
-        <li><strong>لوحة التحويل التلقائي (ATS):</strong> ابتكار لوحة تفصل كهرباء الشبكة وتشغل المولد الاحتياطي تلقائياً خلال ثوانٍ دون تدخل بشري.</li>
-        <li><strong>لوحة تحسين معامل القدرة الآلية:</strong> استخدام متحكم ذكي لإدخال مكثفات التعويض آلياً حسب الأحمال الصناعية.</li>
-      </ul>
-    </div>
-
-  </div>
-<!-- ==================== 2. منهج ومشاريع الصف الثالث الثانوي (شرح تفصيلي + صور) ==================== -->
-<section id="grade3-full" dir="rtl" style="max-width: 1150px; margin: 40px auto; padding: 25px; font-family: 'Cairo', Tahoma, sans-serif; background: #0f172a; color: #f8fafc; border-radius: 16px; border: 2px solid #10b981;">
-  <h2 style="text-align: center; color: #10b981; font-size: 26px; margin-bottom: 8px;">⚡ الصف الثالث الثانوي — الأتمتة والأنظمة الذكية</h2>
-  <p style="text-align: center; color: #94a3b8; font-size: 15px; margin-bottom: 25px;">اضغط على أي عنصر أو باب لعرض الشرح الهندسي التفصيلي الكامل</p>
-
-  <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(310px, 1fr)); gap: 20px;">
-    
-    <!-- الجانب النظري -->
-    <div style="background: #1e293b; padding: 18px; border-radius: 12px; border-top: 4px solid #38bdf8;">
-      <h3 style="color: #38bdf8; font-size: 19px; margin-bottom: 15px;">📘 الجانب النظري (اضغط للشرح التفصيلي)</h3>
-      
-      <details style="background: #0f172a; padding: 12px; border-radius: 8px; margin-bottom: 10px; border: 1px solid #334155;">
-        <summary style="font-weight: bold; color: #fff; cursor: pointer;">1. المتحكمات المنطقية (PLC & Ladder)</summary>
-        <p style="color: #cbd5e1; font-size: 14px; line-height: 1.8; margin-top: 10px;">
-          <strong>مكونات الوحدة:</strong> المعالج (CPU)، مداخل رقمية وتماثلية (Inputs: I0.0) للحساسات، ومخارج (Outputs: Q0.0) لتشغيل الكونتاكتورات.<br>
-          <strong>لغة Ladder:</strong> برمجة الدوائر باستخدام التلامسات المفتوحة والمغلقة والمؤقتات (TON) والعدادات (CTU).
-        </p>
-      </details>
-
-      <details style="background: #0f172a; padding: 12px; border-radius: 8px; margin-bottom: 10px; border: 1px solid #334155;">
-        <summary style="font-weight: bold; color: #fff; cursor: pointer;">2. مغيرات السرعة (VFD / Inverters)</summary>
-        <p style="color: #cbd5e1; font-size: 14px; line-height: 1.8; margin-top: 10px;">
-          <strong>مراحل التحويل:</strong> موحد تيار (Rectifier AC/DC) ← مكثفات تنعيم (DC Bus) ← عاكس ترانزستورات (IGBT Inverter).<br>
-          <strong>التحكم:</strong> تغيير التردد والجهد بنسبة ثابتة (V/f) للتحكم في سرعة المحرك دون فقد العزم وتوفير الطاقة.
-        </p>
-      </details>
-
-      <details style="background: #0f172a; padding: 12px; border-radius: 8px; border: 1px solid #334155;">
-        <summary style="font-weight: bold; color: #fff; cursor: pointer;">3. التيار الخفيف وإدارة المباني (BMS)</summary>
-        <p style="color: #cbd5e1; font-size: 14px; line-height: 1.8; margin-top: 10px;">
-          <strong>إنذار الحريق:</strong> النظام التقليدي (Conventional) يحدد المنطقة، والمعنون (Addressable) يحدد عنوان الحساس بدقة.<br>
-          <strong>إدارة المباني (BMS):</strong> التحكم المركزي الذكي في التكييف والإنارة والمضخات وكاميرات المراقبة IP.
-        </p>
-      </details>
-    </div>
-
-    <!-- الجانب العملي -->
-    <div style="background: #1e293b; padding: 18px; border-radius: 12px; border-top: 4px solid #10b981;">
-      <h3 style="color: #10b981; font-size: 19px; margin-bottom: 15px;">🛠️ الجانب العملي (اضغط لخطوات التنفيذ)</h3>
-      
-      <details style="background: #0f172a; padding: 12px; border-radius: 8px; margin-bottom: 10px; border: 1px solid #334155;">
-        <summary style="font-weight: bold; color: #fff; cursor: pointer;">تمرين 1: برمجة PLC للتبديل بين المضخات</summary>
-        <p style="color: #cbd5e1; font-size: 14px; line-height: 1.8; margin-top: 10px;">
-          ربط حساس مستوى المياه على المدخل I0.0 وكتابة برنامج التبديل التلقائي (Alternating) لتشغيل مضختين بالتناوب عبر Q0.0 و Q0.1.
-        </p>
-      </details>
-
-      <details style="background: #0f172a; padding: 12px; border-radius: 8px; margin-bottom: 10px; border: 1px solid #334155;">
-        <summary style="font-weight: bold; color: #fff; cursor: pointer;">تمرين 2: ضبط معاملات الإنفرتر (VFD)</summary>
-        <p style="color: #cbd5e1; font-size: 14px; line-height: 1.8; margin-top: 10px;">
-          إدخال بيانات لوحة المحرك (الجهد، التيار، التردد 50Hz)، ضبط زمن التسارع والتباطؤ، وتوصيل مقاومة خارجية لتغيير السرعة.
-        </p>
-      </details>
-
-      <details style="background: #0f172a; padding: 12px; border-radius: 8px; border: 1px solid #334155;">
-        <summary style="font-weight: bold; color: #fff; cursor: pointer;">تمرين 3: توصيل لوحة إنذار الحريق والطاقة الشمسية</summary>
-        <p style="color: #cbd5e1; font-size: 14px; line-height: 1.8; margin-top: 10px;">
-          تمديد كابلات مقاومة للحريق وتركيب مقاومة نهاية الخط (EOL)، وتوصيل الألواح الشمسية (توالي/توازي) مع منظم MPPT.
-        </p>
-      </details>
-    </div>
-
-    <!-- صور مشاريع وابتكارات الصف الثالث -->
-    <div style="background: #1e293b; padding: 18px; border-radius: 12px; border-top: 4px solid #f59e0b;">
-      <h3 style="color: #fbbf24; font-size: 19px; margin-bottom: 15px;">🚀 مشاريع وابتكارات الصف الثالث</h3>
-      <img src="https://unsplash.com" alt="الطاقة الشمسية والأتمتة الذكية" style="width: 100%; height: 150px; object-fit: cover; border-radius: 8px; margin-bottom: 12px; border: 1px solid #475569;">
-      <ul style="color: #cbd5e1; font-size: 14px; line-height: 1.8; padding-right: 18px;">
-        <li><strong>محطة طاقة شمسية ذكية متتبعة للشمس:</strong> تحريك الألواح آلياً عبر وحدة PLC وحساسات ضوئية لزيادة الكفاءة بنسبة 30%.</li>
-        <li><strong>نظام التحكم في المنازل والمباني عبر IoT:</strong> مراقبة استهلاك الكهرباء وفصل الأحمال عن بُعد عبر الهاتف المحمول.</li>
-      </ul>
-    </div>
-
-  </div>
-</section>
-
+            <!-- محتوى الصف الثالث الثانوي -->
+            <div id="grade3" class="grade-content">
+                <div class="grid grid-3 cards">
+                    <div class="card">
+                        <div class="card-icon"><i class="fa-solid fa-microchip"></i></div>
+                        <h3>التحكم المنطقي المبرمج (PLC)</h3>
+                        <p>برمجة وحدات التحكم بلغة السلم (Ladder Diagram) وربط الحساسات والمشغلات.</p>
+                    </div>
