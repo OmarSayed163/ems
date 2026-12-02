@@ -4,126 +4,38 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>قسم الكهرباء | مدرسة الإمام محمد متولي الشعراوي للتكنولوجيا التطبيقية</title>
-    <meta name="description" content="المنصة التعليمية الرقمية لقسم أنظمة الكهرباء المتكاملة - مدرسة الإمام محمد متولي الشعراوي للتكنولوجيا التطبيقية.">
+    <meta name="description" content="المنصة التعليمية الرقمية لقسم أنظمة الكهرباء المتكاملة - مدرسة الإمام محمد متولي الشعراوي للتكنولوجيا التطبيقية. مناهج تفصيلية ورسومات توضيحية وأدوات تفاعلية.">
     <link href="https://googleapis.com" rel="stylesheet">
     <link rel="stylesheet" href="https://cloudflare.com">
     <link rel="stylesheet" href="style.css">
     <style>
-        /* تنسيقات تبويبات الصفوف والشروحات المصورة */
-        .grade-tabs {
-            display: flex;
-            justify-content: center;
-            gap: 15px;
-            margin-bottom: 30px;
-            flex-wrap: wrap;
+        /* تنسيقات قسم مناهج وشروحات الصف الثاني والثالث */
+        .extra-grades-section { padding: 60px 0; background-color: #f8fafc; border-top: 2px solid #e2e8f0; }
+        .extra-tabs { display: flex; justify-content: center; gap: 12px; margin-bottom: 30px; flex-wrap: wrap; }
+        .extra-tab-btn {
+            padding: 10px 24px; border: 2px solid #0077b6; background: #fff; color: #0077b6;
+            border-radius: 30px; font-family: 'Cairo', sans-serif; font-weight: 700; font-size: 15px;
+            cursor: pointer; transition: 0.3s;
         }
-        .tab-btn {
-            padding: 12px 25px;
-            border: 2px solid #0077b6;
-            background: #fff;
-            color: #0077b6;
-            border-radius: 50px;
-            font-family: 'Cairo', sans-serif;
-            font-weight: 700;
-            font-size: 16px;
-            cursor: pointer;
-            transition: all 0.3s ease;
+        .extra-tab-btn.active, .extra-tab-btn:hover { background: #0077b6; color: #fff; }
+        .extra-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 20px; }
+        .extra-card {
+            background: #fff; border-radius: 12px; overflow: hidden; box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+            border: 1px solid #e2e8f0; display: flex; flex-direction: column;
         }
-        .tab-btn.active, .tab-btn:hover {
-            background: #0077b6;
-            color: #fff;
-            box-shadow: 0 4px 12px rgba(0, 119, 182, 0.3);
+        .extra-card img { width: 100%; height: 190px; object-fit: cover; background: #023e8a; }
+        .extra-card-body { padding: 18px; flex-grow: 1; }
+        .extra-badge {
+            display: inline-block; background: #ffb703; color: #000; font-size: 12px; font-weight: 800;
+            padding: 3px 10px; border-radius: 15px; margin-bottom: 8px;
         }
-        .grade-content { display: none; animation: fadeIn 0.4s ease; }
-        .grade-content.active { display: block; }
-        
-        /* شبكة الشروحات المصورة */
-        .visual-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-            gap: 25px;
-            margin-top: 20px;
-        }
-        .visual-card {
-            background: #fff;
-            border-radius: 12px;
-            overflow: hidden;
-            box-shadow: 0 5px 15px rgba(0,0,0,0.08);
-            border: 1px solid #eee;
-            transition: transform 0.3s ease;
-        }
-        .visual-card:hover { transform: translateY(-5px); }
-        .visual-img-wrapper {
-            position: relative;
-            height: 200px;
-            background: #f0f4f8;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            overflow: hidden;
-        }
-        .visual-img-wrapper img {
-            width: 100%;
-            height: 100%;
-            object-fit: cover;
-        }
-        .grade-badge {
-            position: absolute;
-            top: 12px;
-            right: 12px;
-            background: #ffb703;
-            color: #000;
-            padding: 4px 12px;
-            border-radius: 20px;
-            font-size: 12px;
-            font-weight: 800;
-            z-index: 2;
-        }
-        .visual-body { padding: 20px; }
-        .visual-body h3 { margin: 0 0 10px; color: #023e8a; font-size: 18px; }
-        .visual-body p { font-size: 14px; color: #555; line-height: 1.6; margin-bottom: 15px; }
-
-        /* نافذة عرض الشرح المصور (Modal) */
-        .lesson-modal {
-            display: none;
-            position: fixed;
-            z-index: 9999;
-            left: 0; top: 0;
-            width: 100%; height: 100%;
-            background-color: rgba(0,0,0,0.75);
-            align-items: center;
-            justify-content: center;
-            padding: 15px;
-        }
-        .lesson-modal.open { display: flex; }
-        .modal-box {
-            background: #fff;
-            max-width: 700px;
-            width: 100%;
-            border-radius: 15px;
-            overflow: hidden;
-            position: relative;
-            animation: fadeIn 0.3s ease;
-        }
-        .modal-close {
-            position: absolute;
-            top: 15px; left: 15px;
-            background: #d90429;
-            color: #fff;
-            border: none;
-            width: 35px; height: 35px;
-            border-radius: 50%;
-            font-size: 18px;
-            cursor: pointer;
-        }
-        .modal-img { width: 100%; max-height: 350px; object-fit: contain; background: #f8f9fa; }
-        .modal-content-text { padding: 20px; }
-        @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+        .extra-card h3 { margin: 5px 0 10px; color: #023e8a; font-size: 17px; }
+        .extra-card p { font-size: 14px; color: #475569; line-height: 1.6; margin: 0; }
     </style>
 </head>
 <body>
 
-    <!-- ========== 1. القائمة العلوية ========== -->
+    <!-- ========== Navbar (الأصلي) ========== -->
     <header class="navbar">
         <div class="container">
             <a href="#" class="logo">
@@ -135,19 +47,19 @@
             </a>
             <nav>
                 <ul class="nav-links">
-                    <li><a href="#curriculum">المناهج الدراسية</a></li>
-                    <li><a href="#visual-lessons">الشروحات المصورة</a></li>
+                    <li><a href="#dedication">إهداء</a></li>
+                    <li><a href="#curriculum">منهج الصف الأول</a></li>
+                    <li><a href="#grades-2-3">الثاني والثالث الثانوي</a></li>
                     <li><a href="#quick-ref">مرجع سريع</a></li>
-                    <li><a href="#dedication">إهداء وتقدير</a></li>
                 </ul>
             </nav>
-            <button type="button" class="mobile-menu-btn" onclick="document.querySelector('.nav-links').classList.toggle('show')">
+            <button class="mobile-menu-btn" onclick="document.querySelector('.nav-links').classList.toggle('show')">
                 <i class="fa-solid fa-bars"></i>
             </button>
         </div>
     </header>
 
-    <!-- ========== 2. الواجهة الرئيسية ========== -->
+    <!-- ========== Hero (الأصلي) ========== -->
     <section class="hero">
         <div class="hero-bg-pattern"></div>
         <div class="container hero-content">
@@ -155,10 +67,10 @@
                 <div class="hero-badge"><i class="fa-solid fa-graduation-cap"></i> أنظمة الكهرباء المتكاملة</div>
                 <h1>مرحباً بكم في <span>قسم الكهرباء</span></h1>
                 <p class="hero-school" id="hero-school-name">مدرسة الإمام محمد متولي الشعراوي للتكنولوجيا التطبيقية</p>
-                <p>المنصة التعليمية الرقمية الشاملة لطلاب <strong>الصف الأول والثاني والثالث الثانوي</strong>. مناهج تفصيلية، دوائر كهربائية مصورة، وشروحات تفاعلية للتأسيسات والتحكم الآلي.</p>
+                <p>المنصة التعليمية الرقمية الشاملة لطلاب الصف الأول والثاني والثالث الثانوي. مناهج تفصيلية، رسومات توضيحية، وشروحات تفاعلية لكل ما يخص التأسيسات الكهربائية والتحكم الآلي.</p>
                 <div class="hero-actions">
-                    <a href="#curriculum" class="btn btn-primary"><i class="fa-solid fa-book-open"></i> المناهج الدراسية</a>
-                    <a href="#visual-lessons" class="btn btn-outline"><i class="fa-solid fa-images"></i> الشروحات المصورة</a>
+                    <a href="#curriculum" class="btn btn-primary"><i class="fa-solid fa-book-open"></i> منهج الصف الأول</a>
+                    <a href="#grades-2-3" class="btn btn-outline"><i class="fa-solid fa-images"></i> شروحات الثاني والثالث</a>
                 </div>
             </div>
             <div class="hero-image">
@@ -190,33 +102,72 @@
         </div>
     </section>
 
-    <!-- ========== 3. المناهج الدراسية ========== -->
+    <!-- ========== Dedication Section (الأصلي) ========== -->
+    <section id="dedication" class="section dedication-section">
+        <div class="container">
+            <div class="section-header">
+                <h2><i class="fa-solid fa-heart"></i> إهداء وتقدير</h2>
+                <p>كلمة شكر وعرفان لمن كان لهم الفضل في إنجاح هذا العمل</p>
+            </div>
+            <div class="dedication-grid">
+                <div class="dedication-card principal-card">
+                    <div class="dedication-icon">
+                        <i class="fa-solid fa-building-columns"></i>
+                    </div>
+                    <h3 id="principal-name">الدكتور وائل حريز</h3>
+                    <span class="dedication-role" id="principal-title">المدير الأكاديمي</span>
+                    <p>تقديراً لجهودكم المتواصلة في الارتقاء بالمنظومة التعليمية وتطوير الكوادر الفنية المتميزة، ودعمكم الدائم لقسم الكهرباء.</p>
+                    <div class="dedication-stars">
+                        <i class="fa-solid fa-star"></i>
+                        <i class="fa-solid fa-star"></i>
+                        <i class="fa-solid fa-star"></i>
+                    </div>
+                </div>
+                <div class="dedication-card head-card">
+                    <div class="dedication-icon">
+                        <i class="fa-solid fa-bolt"></i>
+                    </div>
+                    <h3 id="dept-head-name">الأستاذ رجب عبدالجواد</h3>
+                    <span class="dedication-role" id="dept-head-title">رئيس قسم الكهرباء</span>
+                    <p>عرفاناً بعطائكم وإخلاصكم في تعليم أجيال من الفنيين المحترفين، ولإشرافكم المباشر على تطبيق المعايير المهنية في التأسيسات الكهربائية.</p>
+                    <div class="dedication-stars">
+                        <i class="fa-solid fa-star"></i>
+                        <i class="fa-solid fa-star"></i>
+                        <i class="fa-solid fa-star"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========== Curriculum (الأصلي - يعرض شروحات الصف الأول من app.js) ========== -->
     <section id="curriculum" class="section bg-light">
         <div class="container">
             <div class="section-header">
-                <h2><i class="fa-solid fa-book"></i> المناهج الدراسية التفصيلية</h2>
-                <p>اختر الصف الدراسي لاستعراض الوحدات والأبواب المقررة</p>
+                <h2><i class="fa-solid fa-book"></i> المنهج الدراسي التفصيلي (الصف الأول الثانوي)</h2>
+                <p>تخصص أنظمة الكهرباء المتكاملة — الأبواب والفصول والشروحات المصورة</p>
+            </div>
+            <div id="curriculum-container" class="curriculum-container">
+                <!-- Rendered dynamically by app.js -->
+            </div>
+        </div>
+    </section>
+
+    <!-- ========== الإضافة الجديدة: مناهج وشروحات الصف الثاني والثالث الثانوي ========== -->
+    <section id="grades-2-3" class="extra-grades-section">
+        <div class="container">
+            <div class="section-header">
+                <h2><i class="fa-solid fa-layer-group"></i> شروحات ومناهج الصف الثاني والثالث الثانوي</h2>
+                <p>دوائر التحكم الآلي، الآلات الكهربائية، والبرمجة الصناعية بالشرح المصور</p>
             </div>
 
-            <div class="grade-tabs">
-                <button type="button" class="tab-btn active" onclick="switchGrade('grade1', this)">الصف الأول الثانوي</button>
-                <button type="button" class="tab-btn" onclick="switchGrade('grade2', this)">الصف الثاني الثانوي</button>
-                <button type="button" class="tab-btn" onclick="switchGrade('grade3', this)">الصف الثالث الثانوي</button>
+            <div class="extra-tabs">
+                <button type="button" class="extra-tab-btn active" data-filter="all">عرض الكل</button>
+                <button type="button" class="extra-tab-btn" data-filter="grade2">الصف الثاني الثانوي</button>
+                <button type="button" class="extra-tab-btn" data-filter="grade3">الصف الثالث الثانوي</button>
             </div>
 
-            <!-- الصف الأول -->
-            <div id="grade1" class="grade-content active">
-                <div id="curriculum-container" class="curriculum-container">
-                    <!-- يتم تحميل منهج الصف الأول من app.js -->
-                </div>
-            </div>
-
-            <!-- الصف الثاني -->
-            <div id="grade2" class="grade-content">
-                <div class="grid grid-3 cards">
-                    <div class="card">
-                        <div class="card-icon"><i class="fa-solid fa-plug-circle-bolt"></i></div>
-                        <h3>التركيبات الكهربائية المتقدمة</h3>
-                        <p>تمديدات المنشآت التجارية والصناعية، حساب مقاطع الكابلات، ولوحات التوزيع الفرعية.</p>
-                    </div>
-                    <div class="card">
+            <div class="extra-grid" id="extraCardsContainer">
+                <!-- الصف الثاني -->
+                <div class="extra-card" data-category="grade2">
+                    <img src="images/reverse-motor.jpg" alt="عكس حركة محرك" onerror="this.src='https://placehold.co'">
