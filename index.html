@@ -7,111 +7,110 @@
     <link href="https://googleapis.com" rel="stylesheet">
     <link rel="stylesheet" href="https://cloudflare.com">
     <style>
-        :root {
-            --primary: #0077b6;
-            --dark: #023e8a;
-            --accent: #ffb703;
-            --accent-dark: #fb8500;
-            --light: #f4f7fa;
-            --text: #1e293b;
-        }
+        :root { --primary: #0077b6; --dark: #023e8a; --accent: #ffb703; --accent-dark: #fb8500; --light: #f4f7fa; --text: #1e293b; }
         * { box-sizing: border-box; margin: 0; padding: 0; }
         html { scroll-behavior: smooth; }
-        body { font-family: 'Cairo', sans-serif; background-color: #fff; color: var(--text); line-height: 1.6; }
+        body { font-family: 'Cairo', sans-serif; background: #fff; color: var(--text); line-height: 1.6; }
         .container { max-width: 1150px; margin: 0 auto; padding: 0 20px; }
 
         /* Navbar */
         .navbar { background: var(--dark); color: #fff; padding: 15px 0; position: sticky; top: 0; z-index: 1000; box-shadow: 0 2px 10px rgba(0,0,0,0.15); }
-        .navbar .container { display: flex; justify-content: space-between; align-items: center; }
+        .navbar .container { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; }
         .logo { display: flex; align-items: center; gap: 12px; color: #fff; text-decoration: none; }
         .logo i { font-size: 28px; color: var(--accent); }
         .logo-main { display: block; font-size: 20px; font-weight: 800; }
         .logo-sub { display: block; font-size: 12px; opacity: 0.85; }
-        .nav-links { list-style: none; display: flex; gap: 20px; }
-        .nav-links a { color: #fff; text-decoration: none; font-weight: 600; transition: 0.3s; }
+        .nav-links { list-style: none; display: flex; gap: 20px; flex-wrap: wrap; }
+        .nav-links a { color: #fff; text-decoration: none; font-weight: 600; font-size: 15px; transition: 0.3s; }
         .nav-links a:hover { color: var(--accent); }
-        .mobile-menu-btn { display: none; background: none; border: none; color: #fff; font-size: 24px; cursor: pointer; }
 
         /* Hero */
-        .hero { background: linear-gradient(135deg, var(--dark) 0%, var(--primary) 100%); color: #fff; padding: 70px 0; text-align: center; }
+        .hero { background: linear-gradient(135deg, var(--dark) 0%, var(--primary) 100%); color: #fff; padding: 65px 0; text-align: center; }
         .hero-badge { display: inline-block; background: rgba(255,183,3,0.2); color: var(--accent); padding: 6px 16px; border-radius: 50px; font-weight: 700; margin-bottom: 15px; border: 1px solid var(--accent); }
-        .hero h1 { font-size: 38px; font-weight: 900; margin-bottom: 10px; }
+        .hero h1 { font-size: 36px; font-weight: 900; margin-bottom: 10px; }
         .hero h1 span { color: var(--accent); }
         .hero-school { font-size: 18px; color: #e0f2fe; margin-bottom: 15px; font-weight: 700; }
-        .hero p { max-width: 750px; margin: 0 auto 25px; font-size: 16px; opacity: 0.95; }
+        .hero p { max-width: 750px; margin: 0 auto 25px; font-size: 16px; }
         .hero-actions { display: flex; justify-content: center; gap: 15px; flex-wrap: wrap; }
-        .btn { display: inline-flex; align-items: center; gap: 8px; padding: 12px 26px; border-radius: 8px; font-weight: 700; text-decoration: none; cursor: pointer; border: none; font-family: 'Cairo', sans-serif; font-size: 15px; transition: 0.3s; }
+        .btn { display: inline-flex; align-items: center; gap: 8px; padding: 12px 24px; border-radius: 8px; font-weight: 700; text-decoration: none; font-size: 15px; transition: 0.3s; }
         .btn-primary { background: var(--accent); color: #000; }
         .btn-primary:hover { background: var(--accent-dark); color: #fff; }
         .btn-outline { background: transparent; color: #fff; border: 2px solid #fff; }
         .btn-outline:hover { background: #fff; color: var(--dark); }
 
         /* Sections */
-        .section { padding: 65px 0; }
+        .section { padding: 60px 0; }
         .bg-light { background-color: var(--light); }
-        .section-header { text-align: center; margin-bottom: 40px; }
+        .section-header { text-align: center; margin-bottom: 35px; }
         .section-header h2 { font-size: 28px; color: var(--dark); font-weight: 800; margin-bottom: 8px; }
         .section-header h2 i { color: var(--primary); margin-left: 8px; }
-        .section-header p { color: #64748b; font-size: 16px; }
+        .section-header p { color: #64748b; }
 
-        /* Tabs */
-        .tabs-bar { display: flex; justify-content: center; gap: 12px; margin-bottom: 35px; flex-wrap: wrap; }
-        .tab-btn { padding: 10px 24px; border: 2px solid var(--primary); background: #fff; color: var(--primary); border-radius: 50px; font-family: 'Cairo', sans-serif; font-weight: 700; font-size: 15px; cursor: pointer; transition: 0.3s; }
-        .tab-btn.active, .tab-btn:hover { background: var(--primary); color: #fff; box-shadow: 0 4px 12px rgba(0,119,182,0.25); }
+        /* Pure CSS Tabs */
+        .css-tabs input[type="radio"] { display: none; }
+        .tab-labels { display: flex; justify-content: center; gap: 12px; margin-bottom: 35px; flex-wrap: wrap; }
+        .tab-labels label {
+            padding: 10px 24px; border: 2px solid var(--primary); background: #fff; color: var(--primary);
+            border-radius: 50px; font-weight: 700; font-size: 15px; cursor: pointer; transition: 0.3s; user-select: none;
+        }
+        .tab-labels label:hover { background: #e0f2fe; }
+        #tab1:checked ~ .tab-labels label[for="tab1"],
+        #tab2:checked ~ .tab-labels label[for="tab2"],
+        #tab3:checked ~ .tab-labels label[for="tab3"],
+        #v-all:checked ~ .tab-labels label[for="v-all"],
+        #v-g1:checked ~ .tab-labels label[for="v-g1"],
+        #v-g2:checked ~ .tab-labels label[for="v-g2"],
+        #v-g3:checked ~ .tab-labels label[for="v-g3"] {
+            background: var(--primary); color: #fff; box-shadow: 0 4px 12px rgba(0,119,182,0.25);
+        }
+
         .tab-panel { display: none; }
-        .tab-panel.active { display: block; animation: fadeIn 0.4s ease; }
+        #tab1:checked ~ .panels #panel1,
+        #tab2:checked ~ .panels #panel2,
+        #tab3:checked ~ .panels #panel3 { display: block; }
 
-        /* Cards Grid */
-        .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 25px; }
-        .card { background: #fff; padding: 25px; border-radius: 12px; box-shadow: 0 4px 15px rgba(0,0,0,0.06); border: 1px solid #e2e8f0; transition: 0.3s; }
-        .card:hover { transform: translateY(-5px); border-color: var(--primary); }
+        /* Visual Filter */
+        #v-g1:checked ~ .visual-grid .visual-card:not(.g1),
+        #v-g2:checked ~ .visual-grid .visual-card:not(.g2),
+        #v-g3:checked ~ .visual-grid .visual-card:not(.g3) { display: none; }
+
+        /* Grid & Cards */
+        .grid-3, .visual-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 25px; }
+        .card { background: #fff; padding: 25px; border-radius: 12px; box-shadow: 0 4px 15px rgba(0,0,0,0.06); border: 1px solid #e2e8f0; }
         .card-icon { width: 50px; height: 50px; background: #e0f2fe; color: var(--primary); border-radius: 12px; display: flex; align-items: center; justify-content: center; font-size: 22px; margin-bottom: 15px; }
         .card h3 { color: var(--dark); font-size: 19px; margin-bottom: 10px; }
         .card p { color: #475569; font-size: 14px; }
         .formula-box { background: var(--dark); color: var(--accent); padding: 10px; border-radius: 8px; text-align: center; font-weight: 800; margin-top: 15px; direction: ltr; font-family: monospace; font-size: 16px; }
 
-        /* Visual Lessons Cards */
-        .visual-card { background: #fff; border-radius: 12px; overflow: hidden; box-shadow: 0 4px 15px rgba(0,0,0,0.08); border: 1px solid #e2e8f0; display: flex; flex-direction: column; }
-        .visual-img-box { position: relative; height: 210px; background: #0f172a; overflow: hidden; }
-        .visual-img-box img, .visual-img-box svg { width: 100%; height: 100%; object-fit: cover; }
+        /* Visual Cards */
+        .visual-card { background: #fff; border-radius: 12px; overflow: hidden; box-shadow: 0 4px 15px rgba(0,0,0,0.08); border: 1px solid #e2e8f0; }
+        .visual-img-box { position: relative; height: 210px; background: #0f172a; }
+        .visual-img-box svg { width: 100%; height: 100%; }
         .badge-grade { position: absolute; top: 12px; right: 12px; background: var(--accent); color: #000; padding: 4px 12px; border-radius: 20px; font-size: 12px; font-weight: 800; }
         .badge-grade.g3 { background: var(--accent-dark); color: #fff; }
-        .visual-body { padding: 20px; flex-grow: 1; display: flex; flex-direction: column; justify-content: space-between; }
+        .visual-body { padding: 20px; }
         .visual-body h3 { color: var(--dark); font-size: 18px; margin-bottom: 8px; }
-        .visual-body p { color: #475569; font-size: 14px; margin-bottom: 15px; }
+        .visual-body p { color: #475569; font-size: 14px; margin-bottom: 12px; }
+        details summary {
+            background: var(--primary); color: #fff; padding: 8px 16px; border-radius: 6px;
+            cursor: pointer; font-weight: 700; font-size: 14px; display: inline-block; list-style: none;
+        }
+        details summary:hover { background: var(--dark); }
+        details[open] summary { background: var(--dark); margin-bottom: 10px; }
+        details p { background: #f1f5f9; padding: 12px; border-radius: 8px; border-right: 4px solid var(--accent); font-size: 14px; color: #1e293b; }
 
         /* Dedication */
         .dedication-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 25px; }
-        .dedication-card { background: linear-gradient(to bottom, #fff, #f8fafc); border: 2px solid #e2e8f0; border-radius: 15px; padding: 30px; text-align: center; }
+        .dedication-card { background: #f8fafc; border: 2px solid #e2e8f0; border-radius: 15px; padding: 30px; text-align: center; }
         .dedication-icon { width: 65px; height: 65px; background: var(--dark); color: var(--accent); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 26px; margin: 0 auto 15px; }
         .dedication-role { display: inline-block; background: #e0f2fe; color: var(--primary); padding: 4px 14px; border-radius: 20px; font-size: 13px; font-weight: 700; margin: 8px 0 15px; }
         .dedication-stars { color: var(--accent); margin-top: 15px; }
 
-        /* Modal */
-        .modal-overlay { display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.8); z-index: 2000; align-items: center; justify-content: center; padding: 20px; }
-        .modal-overlay.show { display: flex; }
-        .modal-box { background: #fff; max-width: 750px; width: 100%; border-radius: 15px; overflow: hidden; position: relative; animation: fadeIn 0.3s ease; }
-        .modal-close { position: absolute; top: 12px; left: 12px; background: #ef4444; color: #fff; border: none; width: 36px; height: 36px; border-radius: 50%; font-size: 20px; cursor: pointer; z-index: 10; }
-        .modal-visual { width: 100%; max-height: 360px; background: #0f172a; display: flex; align-items: center; justify-content: center; }
-        .modal-visual img, .modal-visual svg { width: 100%; max-height: 360px; object-fit: contain; }
-        .modal-info { padding: 25px; }
-        .modal-info h3 { color: var(--dark); font-size: 22px; margin-bottom: 10px; }
-        .modal-info p { color: #334155; font-size: 15px; line-height: 1.8; }
-
-        /* Footer */
         footer { background: var(--dark); color: #fff; text-align: center; padding: 25px 0; }
-        @keyframes fadeIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
-        @media (max-width: 768px) {
-            .nav-links { display: none; flex-direction: column; position: absolute; top: 100%; right: 0; width: 100%; background: var(--dark); padding: 15px; }
-            .nav-links.show { display: flex; }
-            .mobile-menu-btn { display: block; }
-            .hero h1 { font-size: 28px; }
-        }
     </style>
 </head>
 <body>
 
-    <!-- القائمة العلوية -->
     <header class="navbar">
         <div class="container">
             <a href="#" class="logo">
@@ -122,20 +121,34 @@
                 </div>
             </a>
             <nav>
-                <ul class="nav-links" id="navLinks">
+                <ul class="nav-links">
                     <li><a href="#curriculum">المناهج الدراسية</a></li>
                     <li><a href="#visual-lessons">الشروحات المصورة</a></li>
                     <li><a href="#quick-ref">مرجع القوانين</a></li>
                     <li><a href="#dedication">إهداء وتقدير</a></li>
                 </ul>
             </nav>
-            <button type="button" class="mobile-menu-btn" id="menuBtn"><i class="fa-solid fa-bars"></i></button>
         </div>
     </header>
 
-    <!-- الواجهة الرئيسية -->
     <section class="hero">
         <div class="container">
             <div class="hero-badge"><i class="fa-solid fa-graduation-cap"></i> تخصص أنظمة الكهرباء المتكاملة</div>
             <h1>مرحباً بكم في <span>قسم الكهرباء</span></h1>
             <p class="hero-school">مدرسة الإمام محمد متولي الشعراوي للتكنولوجيا التطبيقية</p>
+            <p>المنصة التعليمية الرقمية الشاملة لطلاب <strong>الصف الأول والثاني والثالث الثانوي</strong>. مناهج تفصيلية، دوائر تنفيذية مصورة، وشروحات تفاعلية للتأسيسات والتحكم الآلي.</p>
+            <div class="hero-actions">
+                <a href="#curriculum" class="btn btn-primary"><i class="fa-solid fa-book-open"></i> المناهج الدراسية</a>
+                <a href="#visual-lessons" class="btn btn-outline"><i class="fa-solid fa-images"></i> الشروحات المصورة</a>
+            </div>
+        </div>
+    </section>
+
+    <section id="curriculum" class="section bg-light">
+        <div class="container">
+            <div class="section-header">
+                <h2><i class="fa-solid fa-book"></i> المناهج الدراسية التفصيلية</h2>
+                <p>اضغط على الصف الدراسي لاستعراض الوحدات المقررة</p>
+            </div>
+
+            <div class="css-tabs">
