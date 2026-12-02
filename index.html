@@ -4,14 +4,12 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>قسم الكهرباء | مدرسة الإمام محمد متولي الشعراوي للتكنولوجيا التطبيقية</title>
-    <meta name="description" content="المنصة التعليمية الرقمية لقسم أنظمة الكهرباء المتكاملة - مدرسة الإمام محمد متولي الشعراوي للتكنولوجيا التطبيقية.">
     <link href="https://googleapis.com" rel="stylesheet">
     <link rel="stylesheet" href="https://cloudflare.com">
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
-    <!-- ========== Navbar ========== -->
     <header class="navbar">
         <div class="container">
             <a href="#" class="logo">
@@ -24,7 +22,8 @@
             <nav>
                 <ul class="nav-links">
                     <li><a href="#dedication">إهداء</a></li>
-                    <li><a href="#curriculum">المنهج</a></li>
+                    <li><a href="#curriculum">منهج الصف الأول</a></li>
+                    <li><a href="#grades-23">منهج الثاني والثالث</a></li>
                     <li><a href="#quick-ref">مرجع سريع</a></li>
                     <li><a href="#about">عن المدرسة</a></li>
                 </ul>
@@ -35,7 +34,6 @@
         </div>
     </header>
 
-    <!-- ========== Hero ========== -->
     <section class="hero">
         <div class="hero-bg-pattern"></div>
         <div class="container hero-content">
@@ -45,8 +43,8 @@
                 <p class="hero-school" id="hero-school-name">مدرسة الإمام محمد متولي الشعراوي للتكنولوجيا التطبيقية</p>
                 <p>المنصة التعليمية الرقمية الشاملة لطلاب الصف الأول والثاني والثالث الثانوي. مناهج تفصيلية، رسومات توضيحية، وشروحات تفاعلية لكل ما يخص التأسيسات الكهربائية والتحكم الآلي.</p>
                 <div class="hero-actions">
-                    <a href="#curriculum" class="btn btn-primary"><i class="fa-solid fa-book-open"></i> استعرض المنهج</a>
-                    <a href="#dedication" class="btn btn-outline"><i class="fa-solid fa-heart"></i> الإهداء</a>
+                    <a href="#curriculum" class="btn btn-primary"><i class="fa-solid fa-book-open"></i> منهج الصف الأول</a>
+                    <a href="#grades-23" class="btn btn-secondary"><i class="fa-solid fa-images"></i> منهج الثاني والثالث</a>
                 </div>
             </div>
             <div class="hero-image">
@@ -78,7 +76,6 @@
         </div>
     </section>
 
-    <!-- ========== Dedication Section ========== -->
     <section id="dedication" class="section dedication-section">
         <div class="container">
             <div class="section-header">
@@ -104,67 +101,54 @@
         </div>
     </section>
 
-    <!-- ========== Curriculum ========== -->
+    <!-- ========== منهج الصف الأول الأصلي (يُحمّل تلقائياً من data.js و app.js) ========== -->
     <section id="curriculum" class="section bg-light">
         <div class="container">
             <div class="section-header">
-                <h2><i class="fa-solid fa-book"></i> المنهج الدراسي التفصيلي</h2>
-                <p>تخصص أنظمة الكهرباء المتكاملة — الصف الأول والثاني والثالث الثانوي (الأبواب والفصول)</p>
+                <h2><i class="fa-solid fa-book"></i> المنهج الدراسي التفصيلي (الصف الأول الثانوي)</h2>
+                <p>تخصص أنظمة الكهرباء المتكاملة — الأبواب السبعة والفصول والرسومات التوضيحية</p>
             </div>
-            <div id="curriculum-container" class="curriculum-container">
-                <!-- Rendered dynamically by app.js -->
-            </div>
+            <div id="curriculum-container" class="curriculum-container"></div>
         </div>
     </section>
 
-    <!-- ========== Quick Reference Cards ========== -->
-    <section id="quick-ref" class="section">
+    <!-- ========== منهج وشروحات الصف الثاني والثالث الثانوي (بنفس نظام الأكورديون الأصلي) ========== -->
+    <section id="grades-23" class="section">
         <div class="container">
             <div class="section-header">
-                <h2><i class="fa-solid fa-clipboard-list"></i> مرجع سريع</h2>
-                <p>أهم المعلومات والمفاهيم الكهربائية في ملخصات بصرية سريعة</p>
+                <h2><i class="fa-solid fa-layer-group"></i> مناهج وشروحات الصف الثاني والثالث الثانوي</h2>
+                <p>اضغط على أي باب أو فصل لاستعراض الشرح المصور والدوائر التنفيذية</p>
             </div>
-            <div class="grid grid-3 cards">
-                <div class="card">
-                    <div class="card-icon"><i class="fa-solid fa-diagram-project"></i></div>
-                    <h3>التوصيل على التوالي</h3>
-                    <p>مسار واحد — التيار ثابت — الجهد يتجزأ</p>
-                    <div class="formula-box compact">Rt = R1 + R2 + R3</div>
-                </div>
-                <div class="card">
-                    <div class="card-icon"><i class="fa-solid fa-bars"></i></div>
-                    <h3>التوصيل على التوازي</h3>
-                    <p>مسارات متعددة — الجهد ثابت — التيار يتجزأ</p>
-                    <div class="formula-box compact">1/Rt = 1/R1 + 1/R2</div>
-                </div>
-                <div class="card">
-                    <div class="card-icon"><i class="fa-solid fa-bolt"></i></div>
-                    <h3>قانون أوم</h3>
-                    <p>العلاقة بين الجهد والتيار والمقاومة</p>
-                    <div class="formula-box compact">V = I × R</div>
-                </div>
-            </div>
-        </div>
-    </section>
 
-    <!-- ========== About School ========== -->
-    <section id="about" class="section bg-light">
-        <div class="container">
-            <div class="section-header">
-                <h2><i class="fa-solid fa-school"></i> عن المدرسة</h2>
-                <p>مدرسة تكنولوجيا تطبيقية رائدة بالشراكة مع مجموعة طلعت مصطفى</p>
-            </div>
-            <div class="about-content">
-                <div class="about-info">
-                    <h3>مدرسة الإمام محمد متولي الشعراوي للتكنولوجيا التطبيقية</h3>
-                    <p>تقع في مدينة القاهرة الجديدة (التجمع الثالث) بجوار قسم القطامية. تأسست عام 2020/2021 بالشراكة بين وزارة التربية والتعليم والتعليم الفني، ومجموعة شركات طلعت مصطفى، وأكاديمية ناس.</p>
-                    <div class="about-features">
-                        <div class="about-feature"><i class="fa-solid fa-certificate"></i> شهادة مصرية مطابقة للمعايير الدولية</div>
-                        <div class="about-feature"><i class="fa-solid fa-industry"></i> تدريب عملي في شركات الشريك الصناعي</div>
-                        <div class="about-feature"><i class="fa-solid fa-briefcase"></i> فرص تعيين بعد التخرج</div>
-                        <div class="about-feature"><i class="fa-solid fa-bus"></i> زي مدرسي ووسائل نقل مجانية</div>
+            <div class="curriculum-container">
+                <!-- باب الصف الثاني الثانوي -->
+                <div class="curriculum-unit open">
+                    <div class="unit-header" onclick="toggleUnit(this)">
+                        <div class="unit-title">
+                            <i class="fa-solid fa-gears"></i>
+                            <span>الصف الثاني الثانوي: التحكم الآلي الكلاسيكي والآلات الكهربائية</span>
+                        </div>
+                        <div class="unit-badge">فصلان</div>
+                        <i class="fa-solid fa-chevron-down unit-chevron"></i>
                     </div>
-                    <h4 style="margin-top:25px;">التخصصات المتاحة:</h4>
-                    <div class="specializations">
-                        <span class="spec-tag active"><i class="fa-solid fa-bolt"></i> أنظمة الكهرباء المتكاملة</span>
-                        <span class="spec-tag"><i class="fa-solid fa-snowflake"></i> التبريد والتكييف</span>
+                    <div class="unit-body">
+                        <div class="chapter-item open">
+                            <div class="chapter-header" onclick="toggleChapter(this)">
+                                <span><i class="fa-solid fa-book-open"></i> الفصل الأول: دائرة القوى والتحكم لعكس حركة محرك 3 فاز</span>
+                                <i class="fa-solid fa-angle-down ch-chevron"></i>
+                            </div>
+                            <div class="chapter-content">
+                                <h4>🔄 مبدأ عكس اتجاه الدوران</h4>
+                                <p>لعكس اتجاه دوران محرك حثي ثلاثي الأوجه، نستخدم كونتاكتورين: <strong>KM1</strong> للدوران في الاتجاه الأول (L1-L2-L3)، و <strong>KM2</strong> لعكس فازتين (L3-L2-L1).</p>
+                                <div class="diagram-box">
+                                    <svg viewBox="0 0 400 140" class="circuit-svg">
+                                        <rect x="45" y="25" width="100" height="65" rx="8" fill="#e3f2fd" stroke="#1565c0" stroke-width="2"/>
+                                        <text x="95" y="55" text-anchor="middle" font-size="13" fill="#1565c0" font-weight="bold">KM1 (يمين)</text>
+                                        <text x="95" y="75" text-anchor="middle" font-size="10" fill="#333">L1 - L2 - L3</text>
+                                        <rect x="255" y="25" width="100" height="65" rx="8" fill="#fff3e0" stroke="#e65100" stroke-width="2"/>
+                                        <text x="305" y="55" text-anchor="middle" font-size="13" fill="#e65100" font-weight="bold">KM2 (يسار)</text>
+                                        <text x="305" y="75" text-anchor="middle" font-size="10" fill="#333">L3 - L2 - L1</text>
+                                        <line x1="145" y1="58" x2="255" y2="58" stroke="#d32f2f" stroke-width="2" stroke-dasharray="5,4"/>
+                                        <text x="200" y="48" text-anchor="middle" font-size="10" fill="#d32f2f" font-weight="bold">حماية Interlock</text>
+                                        <text x="200" y="122" text-anchor="middle" font-size="12" fill="#03045e" font-weight="bold">مخطط ربط الكونتاكتورين لعكس حركة المحرك</text>
+                                    </svg>
