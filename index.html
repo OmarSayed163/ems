@@ -4,170 +4,138 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>قسم الكهرباء | مدرسة الإمام محمد متولي الشعراوي للتكنولوجيا التطبيقية</title>
-    <meta name="description" content="المنصة التعليمية الرقمية لقسم أنظمة الكهرباء المتكاملة - مدرسة الإمام محمد متولي الشعراوي للتكنولوجيا التطبيقية. مناهج تفصيلية ورسومات توضيحية وأدوات تفاعلية.">
     <link href="https://googleapis.com" rel="stylesheet">
     <link rel="stylesheet" href="https://cloudflare.com">
-    <link rel="stylesheet" href="style.css">
     <style>
-        /* تنسيقات قسم مناهج وشروحات الصف الثاني والثالث */
-        .extra-grades-section { padding: 60px 0; background-color: #f8fafc; border-top: 2px solid #e2e8f0; }
-        .extra-tabs { display: flex; justify-content: center; gap: 12px; margin-bottom: 30px; flex-wrap: wrap; }
-        .extra-tab-btn {
-            padding: 10px 24px; border: 2px solid #0077b6; background: #fff; color: #0077b6;
-            border-radius: 30px; font-family: 'Cairo', sans-serif; font-weight: 700; font-size: 15px;
-            cursor: pointer; transition: 0.3s;
+        :root {
+            --primary: #0077b6;
+            --dark: #023e8a;
+            --accent: #ffb703;
+            --accent-dark: #fb8500;
+            --light: #f4f7fa;
+            --text: #1e293b;
         }
-        .extra-tab-btn.active, .extra-tab-btn:hover { background: #0077b6; color: #fff; }
-        .extra-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 20px; }
-        .extra-card {
-            background: #fff; border-radius: 12px; overflow: hidden; box-shadow: 0 4px 12px rgba(0,0,0,0.08);
-            border: 1px solid #e2e8f0; display: flex; flex-direction: column;
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        html { scroll-behavior: smooth; }
+        body { font-family: 'Cairo', sans-serif; background-color: #fff; color: var(--text); line-height: 1.6; }
+        .container { max-width: 1150px; margin: 0 auto; padding: 0 20px; }
+
+        /* Navbar */
+        .navbar { background: var(--dark); color: #fff; padding: 15px 0; position: sticky; top: 0; z-index: 1000; box-shadow: 0 2px 10px rgba(0,0,0,0.15); }
+        .navbar .container { display: flex; justify-content: space-between; align-items: center; }
+        .logo { display: flex; align-items: center; gap: 12px; color: #fff; text-decoration: none; }
+        .logo i { font-size: 28px; color: var(--accent); }
+        .logo-main { display: block; font-size: 20px; font-weight: 800; }
+        .logo-sub { display: block; font-size: 12px; opacity: 0.85; }
+        .nav-links { list-style: none; display: flex; gap: 20px; }
+        .nav-links a { color: #fff; text-decoration: none; font-weight: 600; transition: 0.3s; }
+        .nav-links a:hover { color: var(--accent); }
+        .mobile-menu-btn { display: none; background: none; border: none; color: #fff; font-size: 24px; cursor: pointer; }
+
+        /* Hero */
+        .hero { background: linear-gradient(135deg, var(--dark) 0%, var(--primary) 100%); color: #fff; padding: 70px 0; text-align: center; }
+        .hero-badge { display: inline-block; background: rgba(255,183,3,0.2); color: var(--accent); padding: 6px 16px; border-radius: 50px; font-weight: 700; margin-bottom: 15px; border: 1px solid var(--accent); }
+        .hero h1 { font-size: 38px; font-weight: 900; margin-bottom: 10px; }
+        .hero h1 span { color: var(--accent); }
+        .hero-school { font-size: 18px; color: #e0f2fe; margin-bottom: 15px; font-weight: 700; }
+        .hero p { max-width: 750px; margin: 0 auto 25px; font-size: 16px; opacity: 0.95; }
+        .hero-actions { display: flex; justify-content: center; gap: 15px; flex-wrap: wrap; }
+        .btn { display: inline-flex; align-items: center; gap: 8px; padding: 12px 26px; border-radius: 8px; font-weight: 700; text-decoration: none; cursor: pointer; border: none; font-family: 'Cairo', sans-serif; font-size: 15px; transition: 0.3s; }
+        .btn-primary { background: var(--accent); color: #000; }
+        .btn-primary:hover { background: var(--accent-dark); color: #fff; }
+        .btn-outline { background: transparent; color: #fff; border: 2px solid #fff; }
+        .btn-outline:hover { background: #fff; color: var(--dark); }
+
+        /* Sections */
+        .section { padding: 65px 0; }
+        .bg-light { background-color: var(--light); }
+        .section-header { text-align: center; margin-bottom: 40px; }
+        .section-header h2 { font-size: 28px; color: var(--dark); font-weight: 800; margin-bottom: 8px; }
+        .section-header h2 i { color: var(--primary); margin-left: 8px; }
+        .section-header p { color: #64748b; font-size: 16px; }
+
+        /* Tabs */
+        .tabs-bar { display: flex; justify-content: center; gap: 12px; margin-bottom: 35px; flex-wrap: wrap; }
+        .tab-btn { padding: 10px 24px; border: 2px solid var(--primary); background: #fff; color: var(--primary); border-radius: 50px; font-family: 'Cairo', sans-serif; font-weight: 700; font-size: 15px; cursor: pointer; transition: 0.3s; }
+        .tab-btn.active, .tab-btn:hover { background: var(--primary); color: #fff; box-shadow: 0 4px 12px rgba(0,119,182,0.25); }
+        .tab-panel { display: none; }
+        .tab-panel.active { display: block; animation: fadeIn 0.4s ease; }
+
+        /* Cards Grid */
+        .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 25px; }
+        .card { background: #fff; padding: 25px; border-radius: 12px; box-shadow: 0 4px 15px rgba(0,0,0,0.06); border: 1px solid #e2e8f0; transition: 0.3s; }
+        .card:hover { transform: translateY(-5px); border-color: var(--primary); }
+        .card-icon { width: 50px; height: 50px; background: #e0f2fe; color: var(--primary); border-radius: 12px; display: flex; align-items: center; justify-content: center; font-size: 22px; margin-bottom: 15px; }
+        .card h3 { color: var(--dark); font-size: 19px; margin-bottom: 10px; }
+        .card p { color: #475569; font-size: 14px; }
+        .formula-box { background: var(--dark); color: var(--accent); padding: 10px; border-radius: 8px; text-align: center; font-weight: 800; margin-top: 15px; direction: ltr; font-family: monospace; font-size: 16px; }
+
+        /* Visual Lessons Cards */
+        .visual-card { background: #fff; border-radius: 12px; overflow: hidden; box-shadow: 0 4px 15px rgba(0,0,0,0.08); border: 1px solid #e2e8f0; display: flex; flex-direction: column; }
+        .visual-img-box { position: relative; height: 210px; background: #0f172a; overflow: hidden; }
+        .visual-img-box img, .visual-img-box svg { width: 100%; height: 100%; object-fit: cover; }
+        .badge-grade { position: absolute; top: 12px; right: 12px; background: var(--accent); color: #000; padding: 4px 12px; border-radius: 20px; font-size: 12px; font-weight: 800; }
+        .badge-grade.g3 { background: var(--accent-dark); color: #fff; }
+        .visual-body { padding: 20px; flex-grow: 1; display: flex; flex-direction: column; justify-content: space-between; }
+        .visual-body h3 { color: var(--dark); font-size: 18px; margin-bottom: 8px; }
+        .visual-body p { color: #475569; font-size: 14px; margin-bottom: 15px; }
+
+        /* Dedication */
+        .dedication-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 25px; }
+        .dedication-card { background: linear-gradient(to bottom, #fff, #f8fafc); border: 2px solid #e2e8f0; border-radius: 15px; padding: 30px; text-align: center; }
+        .dedication-icon { width: 65px; height: 65px; background: var(--dark); color: var(--accent); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 26px; margin: 0 auto 15px; }
+        .dedication-role { display: inline-block; background: #e0f2fe; color: var(--primary); padding: 4px 14px; border-radius: 20px; font-size: 13px; font-weight: 700; margin: 8px 0 15px; }
+        .dedication-stars { color: var(--accent); margin-top: 15px; }
+
+        /* Modal */
+        .modal-overlay { display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.8); z-index: 2000; align-items: center; justify-content: center; padding: 20px; }
+        .modal-overlay.show { display: flex; }
+        .modal-box { background: #fff; max-width: 750px; width: 100%; border-radius: 15px; overflow: hidden; position: relative; animation: fadeIn 0.3s ease; }
+        .modal-close { position: absolute; top: 12px; left: 12px; background: #ef4444; color: #fff; border: none; width: 36px; height: 36px; border-radius: 50%; font-size: 20px; cursor: pointer; z-index: 10; }
+        .modal-visual { width: 100%; max-height: 360px; background: #0f172a; display: flex; align-items: center; justify-content: center; }
+        .modal-visual img, .modal-visual svg { width: 100%; max-height: 360px; object-fit: contain; }
+        .modal-info { padding: 25px; }
+        .modal-info h3 { color: var(--dark); font-size: 22px; margin-bottom: 10px; }
+        .modal-info p { color: #334155; font-size: 15px; line-height: 1.8; }
+
+        /* Footer */
+        footer { background: var(--dark); color: #fff; text-align: center; padding: 25px 0; }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+        @media (max-width: 768px) {
+            .nav-links { display: none; flex-direction: column; position: absolute; top: 100%; right: 0; width: 100%; background: var(--dark); padding: 15px; }
+            .nav-links.show { display: flex; }
+            .mobile-menu-btn { display: block; }
+            .hero h1 { font-size: 28px; }
         }
-        .extra-card img { width: 100%; height: 190px; object-fit: cover; background: #023e8a; }
-        .extra-card-body { padding: 18px; flex-grow: 1; }
-        .extra-badge {
-            display: inline-block; background: #ffb703; color: #000; font-size: 12px; font-weight: 800;
-            padding: 3px 10px; border-radius: 15px; margin-bottom: 8px;
-        }
-        .extra-card h3 { margin: 5px 0 10px; color: #023e8a; font-size: 17px; }
-        .extra-card p { font-size: 14px; color: #475569; line-height: 1.6; margin: 0; }
     </style>
 </head>
 <body>
 
-    <!-- ========== Navbar (الأصلي) ========== -->
+    <!-- القائمة العلوية -->
     <header class="navbar">
         <div class="container">
             <a href="#" class="logo">
                 <i class="fa-solid fa-bolt-lightning"></i>
-                <div class="logo-text">
+                <div>
                     <span class="logo-main">قسم الكهرباء</span>
-                    <span class="logo-sub" id="school-name">مدرسة الإمام محمد متولي الشعراوي للتكنولوجيا التطبيقية</span>
+                    <span class="logo-sub">مدرسة الإمام محمد متولي الشعراوي للتكنولوجيا التطبيقية</span>
                 </div>
             </a>
             <nav>
-                <ul class="nav-links">
-                    <li><a href="#dedication">إهداء</a></li>
-                    <li><a href="#curriculum">منهج الصف الأول</a></li>
-                    <li><a href="#grades-2-3">الثاني والثالث الثانوي</a></li>
-                    <li><a href="#quick-ref">مرجع سريع</a></li>
+                <ul class="nav-links" id="navLinks">
+                    <li><a href="#curriculum">المناهج الدراسية</a></li>
+                    <li><a href="#visual-lessons">الشروحات المصورة</a></li>
+                    <li><a href="#quick-ref">مرجع القوانين</a></li>
+                    <li><a href="#dedication">إهداء وتقدير</a></li>
                 </ul>
             </nav>
-            <button class="mobile-menu-btn" onclick="document.querySelector('.nav-links').classList.toggle('show')">
-                <i class="fa-solid fa-bars"></i>
-            </button>
+            <button type="button" class="mobile-menu-btn" id="menuBtn"><i class="fa-solid fa-bars"></i></button>
         </div>
     </header>
 
-    <!-- ========== Hero (الأصلي) ========== -->
+    <!-- الواجهة الرئيسية -->
     <section class="hero">
-        <div class="hero-bg-pattern"></div>
-        <div class="container hero-content">
-            <div class="hero-text">
-                <div class="hero-badge"><i class="fa-solid fa-graduation-cap"></i> أنظمة الكهرباء المتكاملة</div>
-                <h1>مرحباً بكم في <span>قسم الكهرباء</span></h1>
-                <p class="hero-school" id="hero-school-name">مدرسة الإمام محمد متولي الشعراوي للتكنولوجيا التطبيقية</p>
-                <p>المنصة التعليمية الرقمية الشاملة لطلاب الصف الأول والثاني والثالث الثانوي. مناهج تفصيلية، رسومات توضيحية، وشروحات تفاعلية لكل ما يخص التأسيسات الكهربائية والتحكم الآلي.</p>
-                <div class="hero-actions">
-                    <a href="#curriculum" class="btn btn-primary"><i class="fa-solid fa-book-open"></i> منهج الصف الأول</a>
-                    <a href="#grades-2-3" class="btn btn-outline"><i class="fa-solid fa-images"></i> شروحات الثاني والثالث</a>
-                </div>
-            </div>
-            <div class="hero-image">
-                <div class="glow-circle"></div>
-                <div class="hero-visual">
-                    <svg viewBox="0 0 300 300" class="hero-svg">
-                        <circle cx="150" cy="150" r="120" fill="none" stroke="rgba(255,183,3,0.2)" stroke-width="2" stroke-dasharray="8,6"/>
-                        <circle cx="150" cy="150" r="90" fill="none" stroke="rgba(255,183,3,0.15)" stroke-width="1.5" stroke-dasharray="5,5">
-                            <animateTransform attributeName="transform" type="rotate" from="0 150 150" to="360 150 150" dur="30s" repeatCount="indefinite"/>
-                        </circle>
-                        <path d="M165,60 L135,140 L160,140 L130,240 L175,150 L150,150 Z" fill="url(#boltGrad)" opacity="0.9">
-                            <animate attributeName="opacity" values="0.9;0.5;0.9" dur="2s" repeatCount="indefinite"/>
-                        </path>
-                        <defs>
-                            <linearGradient id="boltGrad" x1="0" y1="0" x2="0" y2="1">
-                                <stop offset="0%" stop-color="#ffb703"/>
-                                <stop offset="100%" stop-color="#fb8500"/>
-                            </linearGradient>
-                        </defs>
-                        <circle r="6" fill="#0077b6">
-                            <animateMotion path="M150,30 A120,120 0 1,1 149.9,30" dur="8s" repeatCount="indefinite"/>
-                        </circle>
-                        <circle r="4" fill="#ffb703">
-                            <animateMotion path="M150,60 A90,90 0 1,0 149.9,60" dur="6s" repeatCount="indefinite"/>
-                        </circle>
-                    </svg>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- ========== Dedication Section (الأصلي) ========== -->
-    <section id="dedication" class="section dedication-section">
         <div class="container">
-            <div class="section-header">
-                <h2><i class="fa-solid fa-heart"></i> إهداء وتقدير</h2>
-                <p>كلمة شكر وعرفان لمن كان لهم الفضل في إنجاح هذا العمل</p>
-            </div>
-            <div class="dedication-grid">
-                <div class="dedication-card principal-card">
-                    <div class="dedication-icon">
-                        <i class="fa-solid fa-building-columns"></i>
-                    </div>
-                    <h3 id="principal-name">الدكتور وائل حريز</h3>
-                    <span class="dedication-role" id="principal-title">المدير الأكاديمي</span>
-                    <p>تقديراً لجهودكم المتواصلة في الارتقاء بالمنظومة التعليمية وتطوير الكوادر الفنية المتميزة، ودعمكم الدائم لقسم الكهرباء.</p>
-                    <div class="dedication-stars">
-                        <i class="fa-solid fa-star"></i>
-                        <i class="fa-solid fa-star"></i>
-                        <i class="fa-solid fa-star"></i>
-                    </div>
-                </div>
-                <div class="dedication-card head-card">
-                    <div class="dedication-icon">
-                        <i class="fa-solid fa-bolt"></i>
-                    </div>
-                    <h3 id="dept-head-name">الأستاذ رجب عبدالجواد</h3>
-                    <span class="dedication-role" id="dept-head-title">رئيس قسم الكهرباء</span>
-                    <p>عرفاناً بعطائكم وإخلاصكم في تعليم أجيال من الفنيين المحترفين، ولإشرافكم المباشر على تطبيق المعايير المهنية في التأسيسات الكهربائية.</p>
-                    <div class="dedication-stars">
-                        <i class="fa-solid fa-star"></i>
-                        <i class="fa-solid fa-star"></i>
-                        <i class="fa-solid fa-star"></i>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- ========== Curriculum (الأصلي - يعرض شروحات الصف الأول من app.js) ========== -->
-    <section id="curriculum" class="section bg-light">
-        <div class="container">
-            <div class="section-header">
-                <h2><i class="fa-solid fa-book"></i> المنهج الدراسي التفصيلي (الصف الأول الثانوي)</h2>
-                <p>تخصص أنظمة الكهرباء المتكاملة — الأبواب والفصول والشروحات المصورة</p>
-            </div>
-            <div id="curriculum-container" class="curriculum-container">
-                <!-- Rendered dynamically by app.js -->
-            </div>
-        </div>
-    </section>
-
-    <!-- ========== الإضافة الجديدة: مناهج وشروحات الصف الثاني والثالث الثانوي ========== -->
-    <section id="grades-2-3" class="extra-grades-section">
-        <div class="container">
-            <div class="section-header">
-                <h2><i class="fa-solid fa-layer-group"></i> شروحات ومناهج الصف الثاني والثالث الثانوي</h2>
-                <p>دوائر التحكم الآلي، الآلات الكهربائية، والبرمجة الصناعية بالشرح المصور</p>
-            </div>
-
-            <div class="extra-tabs">
-                <button type="button" class="extra-tab-btn active" data-filter="all">عرض الكل</button>
-                <button type="button" class="extra-tab-btn" data-filter="grade2">الصف الثاني الثانوي</button>
-                <button type="button" class="extra-tab-btn" data-filter="grade3">الصف الثالث الثانوي</button>
-            </div>
-
-            <div class="extra-grid" id="extraCardsContainer">
-                <!-- الصف الثاني -->
-                <div class="extra-card" data-category="grade2">
-                    <img src="images/reverse-motor.jpg" alt="عكس حركة محرك" onerror="this.src='https://placehold.co'">
+            <div class="hero-badge"><i class="fa-solid fa-graduation-cap"></i> تخصص أنظمة الكهرباء المتكاملة</div>
+            <h1>مرحباً بكم في <span>قسم الكهرباء</span></h1>
+            <p class="hero-school">مدرسة الإمام محمد متولي الشعراوي للتكنولوجيا التطبيقية</p>
